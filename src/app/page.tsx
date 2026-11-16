@@ -7,7 +7,6 @@ import { HeroSection } from '@/components/hero/HeroSection';
 import { AboutSection } from '@/components/about/AboutSection';
 import { SkillsGalaxy } from '@/components/skills/SkillsGalaxy';
 import { ProjectsSection } from '@/components/projects/ProjectsSection';
-import { CreativeWorldSection } from '@/components/creations/CreativeWorldSection';
 import { CertificatesSection } from '@/components/certificates/CertificatesSection';
 import { JourneySection } from '@/components/journey/JourneySection';
 import { ContactSection } from '@/components/contact/ContactSection';
@@ -55,7 +54,6 @@ export default function Home() {
       'about',
       'skills',
       'projects',
-      'creations',
       'certificates',
       'journey',
       'contact',
@@ -137,24 +135,14 @@ export default function Home() {
         {/* Section 3: Projects — Cinematic Project Gallery */}
         <ProjectsSection />
 
-        {/* Transition Event E: Cinematic Mask Reveal */}
-        <WorldTransition
-          type="cinematic-mask"
-          label="CINEMA APERTURE"
-          sublabel="STUDIO REALM"
-        />
-
-        {/* Section 4: Creative World — Digital Film Studio */}
-        <CreativeWorldSection />
-
-        {/* Transition Event H: Controlled Light Beam Sweep */}
+        {/* Transition Event D: Controlled Light Beam Sweep */}
         <WorldTransition
           type="light-sweep"
           label="PRISMATIC SWEEP"
           sublabel="CREDENTIAL VAULT"
         />
 
-        {/* Section 5: Certificates & Achievements */}
+        {/* Section 4: Certificates & Achievements */}
         <CertificatesSection />
 
         {/* Transition Event F: 3D Geometric Object Morphing */}

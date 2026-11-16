@@ -21,7 +21,7 @@ export const JourneySection: React.FC = () => {
       <div className="flex flex-col items-start mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivory-200/10 bg-midnight-800/80 text-champagne-accent text-xs font-mono tracking-wider uppercase mb-3">
           <Calendar className="w-3.5 h-3.5 text-champagne-accent" />
-          <span>06 / Trajectory</span>
+          <span>05 / Trajectory</span>
         </div>
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
           The Evolutionary Journey

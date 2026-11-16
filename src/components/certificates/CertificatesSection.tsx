@@ -18,7 +18,7 @@ export const CertificatesSection: React.FC = () => {
       <div className="flex flex-col items-start mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivory-200/10 bg-midnight-800/80 text-teal-accent text-xs font-mono tracking-wider uppercase mb-3">
           <Award className="w-3.5 h-3.5 text-teal-accent" />
-          <span>05 / Credentials</span>
+          <span>04 / Credentials</span>
         </div>
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
           Honors &amp; Certifications

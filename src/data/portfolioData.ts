@@ -288,15 +288,6 @@ export const PORTFOLIO_DATA = {
       ]
     }
   ] as Project[],
-  creative: {
-    title: "THE CROWN OF TWO KINGDOMS SERIES",
-    channel: "EmberCrown Studios",
-    channelUrl: "https://youtube.com/@EmberCrownStudios",
-    playlistUrl: "https://www.youtube.com/embed/videoseries?list=PLiJztfQQ2mkiJ96Do3KvOe3naWljYgFjZ",
-    widescreenAspect: "2.39:1",
-    summary: "An original high-concept cinematic saga crafted with cutting-edge generative video pipelines, bespoke neural audio generation, and atmospheric VFX motion design.",
-    bannerUrl: "/assets/embercrown_banner.png"
-  },
   certificates: [
     {
       id: "cert-github-community",
