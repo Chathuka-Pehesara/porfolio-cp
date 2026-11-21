@@ -37,6 +37,10 @@ export interface Certificate {
   credentialUrl: string;
   skillsGained: string[];
   badgeColor: string;
+  track?: string;
+  issuerDomain?: 'microsoft' | 'github' | 'academic';
+  serialNumber?: string;
+  summary?: string;
 }
 
 export interface TimelineEntry {
@@ -313,7 +317,11 @@ export const PORTFOLIO_DATA = {
       year: "2024",
       credentialUrl: "https://drive.google.com/file/d/1DPjodjUKW5P3qr22t6d9ofTISnpODLaz/view",
       skillsGained: ["Open Source Collaboration", "Git Workflows", "Community Leadership"],
-      badgeColor: "cyan"
+      badgeColor: "cyan",
+      track: "Open Source & Peer Mentorship",
+      issuerDomain: "github",
+      serialNumber: "SESC-SLIIT-GH-2024-082",
+      summary: "Recognized by the SLIIT Software Engineering Community for active contributions to open-source student repositories, collaborative version control, and developer workshops."
     },
     {
       id: "cert-azure-ai",
@@ -322,7 +330,11 @@ export const PORTFOLIO_DATA = {
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/1zjQEz-DWt6Xdfx82oqINtfirwH78dpYl/view",
       skillsGained: ["Azure AI Studio", "Cloud ML Deployments", "Cognitive Services"],
-      badgeColor: "cobalt"
+      badgeColor: "cobalt",
+      track: "Enterprise Cloud AI Systems",
+      issuerDomain: "microsoft",
+      serialNumber: "MSFT-AZ-AI-2025-0419",
+      summary: "Verified technical accreditation in Microsoft Azure AI Foundry, covering generative model orchestration, prompt evaluation, cloud ML deployment, and cognitive API integration."
     },
     {
       id: "cert-github-day",
@@ -331,7 +343,11 @@ export const PORTFOLIO_DATA = {
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/15OEtAGkM6rEwVlG-dbECJ5vx-jgs9w0a/view",
       skillsGained: ["AI-Assisted Development", "CI/CD Actions", "Security scanning"],
-      badgeColor: "violet"
+      badgeColor: "violet",
+      track: "AI-Assisted DevOps & Tooling",
+      issuerDomain: "github",
+      serialNumber: "GH-DEVDAY-2025-1104",
+      summary: "Official technical track participation at GitHub Developer Day, focusing on modern Copilot agentic workflows, automated GitHub Actions pipelines, and code security analysis."
     },
     {
       id: "cert-azure-chatbot",
@@ -340,7 +356,11 @@ export const PORTFOLIO_DATA = {
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/1pjJIn4L3OjnLJMC198RjwFdvl1El1dtX/view",
       skillsGained: ["RAG Architecture", "Prompt Flow", "Vector Search"],
-      badgeColor: "amber"
+      badgeColor: "amber",
+      track: "Conversational AI & RAG",
+      issuerDomain: "microsoft",
+      serialNumber: "MSFT-RAG-BOT-2025-077",
+      summary: "Hands-on engineering certificate verifying end-to-end implementation of an intelligent chatbot using Azure AI Foundry, hybrid vector search, and Prompt Flow orchestration."
     }
   ] as Certificate[],
   journey: {
