@@ -114,10 +114,10 @@ export const AboutSection: React.FC = () => {
               Current Focus
             </div>
             <div className="text-sm font-sans text-muted mb-4 leading-relaxed">
-              Autonomous multi-agent simulation, computer vision diagnostics, and high-coherence AI cinematography.
+              Autonomous Multi-Agent Systems, Computer Vision & Diagnostics, and Generative AI & Cinematic Storytelling.
             </div>
             <div className="text-xs font-mono text-teal-accent">
-              Location: Colombo, Sri Lanka
+              Location: Galle, Sri Lanka
             </div>
           </div>
         </div>
