@@ -113,11 +113,10 @@ export const SkillsGalaxy: React.FC = () => {
                 setActiveCategoryId(category.id);
               }}
               onMouseEnter={() => soundFx.playHover()}
-              className={`relative text-left p-6 rounded-2xl border transition-all duration-400 overflow-hidden group ${
-                isSelected
+              className={`relative text-left p-6 rounded-2xl border transition-all duration-400 overflow-hidden group ${isSelected
                   ? 'border-teal-accent/60 bg-midnight-800/90 shadow-md scale-[1.01]'
                   : 'border-ivory-200/8 bg-midnight-800/40 hover:border-ivory-200/20 hover:bg-midnight-800/60'
-              }`}
+                }`}
             >
               {isSelected && (
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-accent to-champagne-accent" />
@@ -128,9 +127,8 @@ export const SkillsGalaxy: React.FC = () => {
                 </span>
               </div>
               <h3
-                className={`text-lg font-display font-bold tracking-normal transition-colors ${
-                  isSelected ? 'text-ivory-200' : 'text-muted group-hover:text-ivory-200'
-                }`}
+                className={`text-lg font-display font-bold tracking-normal transition-colors ${isSelected ? 'text-ivory-200' : 'text-muted group-hover:text-ivory-200'
+                  }`}
               >
                 {category.name}
               </h3>
@@ -163,7 +161,7 @@ export const SkillsGalaxy: React.FC = () => {
               </div>
             </div>
             <div className="text-xs font-mono text-muted-subtle">
-              {activeCategory.skills.length} Deployed Modules
+              {activeCategory.skills.length} Technology Nodes
             </div>
           </div>
 
