@@ -38,8 +38,7 @@ export interface Certificate {
   skillsGained: string[];
   badgeColor: string;
   track?: string;
-  issuerDomain?: 'microsoft' | 'github' | 'academic';
-  serialNumber?: string;
+  issuerDomain?: 'sliit' | 'ibm' | 'google' | 'cisco' | 'microsoft' | 'github' | 'academic' | string;
   summary?: string;
 }
 
@@ -311,56 +310,112 @@ export const PORTFOLIO_DATA = {
   ] as Project[],
   certificates: [
     {
+      id: "cert-codejam-2026",
+      title: "CodeJam 2026 Finalist",
+      issuer: "SLIIT",
+      year: "2026",
+      credentialUrl: "",
+      skillsGained: ["JavaScript", "Teamwork", "Problem Solving", "Rapid Prototyping"],
+      badgeColor: "amber",
+      track: "Competitive Software Engineering",
+      issuerDomain: "sliit",
+      summary: "Reached the finals of CodeJam 2026, building working software under tight deadlines while collaborating closely with a team."
+    },
+    {
+      id: "cert-ibm-intro-se",
+      title: "Introduction to Software Engineering",
+      issuer: "IBM",
+      year: "2026",
+      credentialUrl: "",
+      skillsGained: ["Software Development Lifecycle", "Agile Practices", "System Architecture", "Version Control"],
+      badgeColor: "cobalt",
+      track: "Software Engineering",
+      issuerDomain: "ibm",
+      summary: "Built a solid foundation in how real-world software projects are planned, structured, tested, and shipped across modern engineering teams."
+    },
+    {
+      id: "cert-google-ai",
+      title: "Google AI Essentials",
+      issuer: "Google",
+      year: "2026",
+      credentialUrl: "",
+      skillsGained: ["Prompt Engineering", "AI Workflows", "Responsible AI", "Productivity Automation"],
+      badgeColor: "emerald",
+      track: "Applied Artificial Intelligence",
+      issuerDomain: "google",
+      summary: "Learned practical ways to apply generative AI tools to everyday tasks and workflows while keeping accuracy, limits, and responsible use in mind."
+    },
+    {
+      id: "cert-cisco-modern-ai",
+      title: "Introduction to Modern AI",
+      issuer: "Cisco Networking Academy",
+      year: "2026",
+      credentialUrl: "",
+      skillsGained: ["Computer Vision", "Speech Recognition", "Machine Learning Concepts", "Data Fundamentals"],
+      badgeColor: "cyan",
+      track: "Artificial Intelligence",
+      issuerDomain: "cisco",
+      summary: "Explored core modern AI capabilities—including computer vision and speech recognition—and how data powers intelligent applications."
+    },
+    {
+      id: "cert-sliit-git-github-101",
+      title: "Git and GitHub 101",
+      issuer: "Software Engineering Student Community - SLIIT",
+      year: "2026",
+      credentialUrl: "",
+      skillsGained: ["Git", "GitHub", "Branching & Merging", "Collaborative Workflows"],
+      badgeColor: "violet",
+      track: "Developer Tooling & Workflows",
+      issuerDomain: "sliit",
+      summary: "Picked up hands-on Git and GitHub workflows for tracking code changes, managing branches, and collaborating smoothly on shared repositories."
+    },
+    {
       id: "cert-github-community",
       title: "GitHub Community Contribution",
-      issuer: "Software Engineering Student Community of SLIIT",
+      issuer: "SLIIT Software Engineering Student Community",
       year: "2024",
       credentialUrl: "https://drive.google.com/file/d/1DPjodjUKW5P3qr22t6d9ofTISnpODLaz/view",
-      skillsGained: ["Open Source Collaboration", "Git Workflows", "Community Leadership"],
-      badgeColor: "cyan",
-      track: "Open Source & Peer Mentorship",
+      skillsGained: ["Open Source", "Git & GitHub", "Peer Mentorship"],
+      badgeColor: "teal",
+      track: "Community & Open Source",
       issuerDomain: "github",
-      serialNumber: "SESC-SLIIT-GH-2024-082",
-      summary: "Recognized by the SLIIT Software Engineering Community for active contributions to open-source student repositories, collaborative version control, and developer workshops."
+      summary: "Awarded for contributing to student open-source repositories and helping peers get started with version control and collaborative development."
     },
     {
       id: "cert-azure-ai",
-      title: "Azure AI Foundry Participation Certificate",
+      title: "Azure AI Foundry Technical Program",
       issuer: "Microsoft Azure Community",
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/1zjQEz-DWt6Xdfx82oqINtfirwH78dpYl/view",
-      skillsGained: ["Azure AI Studio", "Cloud ML Deployments", "Cognitive Services"],
+      skillsGained: ["Azure AI Studio", "Cloud ML Deployments", "Cognitive APIs"],
       badgeColor: "cobalt",
-      track: "Enterprise Cloud AI Systems",
+      track: "Cloud AI Architecture",
       issuerDomain: "microsoft",
-      serialNumber: "MSFT-AZ-AI-2025-0419",
-      summary: "Verified technical accreditation in Microsoft Azure AI Foundry, covering generative model orchestration, prompt evaluation, cloud ML deployment, and cognitive API integration."
+      summary: "Completed practical training in Azure AI Foundry, exploring model deployment, prompt evaluation, and cloud AI integration."
     },
     {
       id: "cert-github-day",
-      title: "GitHub Developer Day Participation",
+      title: "GitHub Developer Day 2025",
       issuer: "GitHub",
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/15OEtAGkM6rEwVlG-dbECJ5vx-jgs9w0a/view",
-      skillsGained: ["AI-Assisted Development", "CI/CD Actions", "Security scanning"],
+      skillsGained: ["AI-Assisted Workflows", "GitHub Actions", "Code Security"],
       badgeColor: "violet",
-      track: "AI-Assisted DevOps & Tooling",
+      track: "Developer Productivity",
       issuerDomain: "github",
-      serialNumber: "GH-DEVDAY-2025-1104",
-      summary: "Official technical track participation at GitHub Developer Day, focusing on modern Copilot agentic workflows, automated GitHub Actions pipelines, and code security analysis."
+      summary: "Attended hands-on technical sessions on modern developer workflows, automated CI/CD pipelines with GitHub Actions, and code security best practices."
     },
     {
       id: "cert-azure-chatbot",
-      title: "Build Your Own AI Chatbot with Azure AI Foundry",
+      title: "AI Chatbot with Azure AI Foundry",
       issuer: "Microsoft Foundry",
       year: "2025",
       credentialUrl: "https://drive.google.com/file/d/1pjJIn4L3OjnLJMC198RjwFdvl1El1dtX/view",
       skillsGained: ["RAG Architecture", "Prompt Flow", "Vector Search"],
       badgeColor: "amber",
-      track: "Conversational AI & RAG",
+      track: "Conversational Systems",
       issuerDomain: "microsoft",
-      serialNumber: "MSFT-RAG-BOT-2025-077",
-      summary: "Hands-on engineering certificate verifying end-to-end implementation of an intelligent chatbot using Azure AI Foundry, hybrid vector search, and Prompt Flow orchestration."
+      summary: "Hands-on project building an intelligent conversational bot using Azure AI Foundry, vector embeddings, and retrieval-augmented generation."
     }
   ] as Certificate[],
   journey: {
