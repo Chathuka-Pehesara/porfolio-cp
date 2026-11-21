@@ -30,11 +30,13 @@ export default function Home() {
     if (!targetElement) return;
 
     // Use Lenis if available
-    const win = window as unknown as { __lenis?: { scrollTo: (target: HTMLElement | string) => void } };
+    const win = window as unknown as { __lenis?: { scrollTo: (target: HTMLElement | string, options?: object) => void } };
     if (win.__lenis) {
-      win.__lenis.scrollTo(targetElement);
+      win.__lenis.scrollTo(targetElement, { offset: -24, duration: 1.2 });
     } else {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      const yOffset = -24;
+      const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 

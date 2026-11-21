@@ -50,13 +50,13 @@ export const PORTFOLIO_DATA = {
     firstName: "CHATHUKA",
     lastName: "PEHESARA",
     titles: [
-      "FULL-STACK DEVELOPER",
       "AI DEVELOPER",
+      "FULL-STACK DEVELOPER",
       "AI CINEMATIC VIDEO CREATOR"
     ],
     tagline: "I build intelligent systems and craft cinematic worlds with AI.",
-    profileCutout: "/assets/profile.png",
-    profileStudio: "/assets/profile.png",
+    profileCutout: "/assets/profile_studio_portrait.png",
+    profileStudio: "/assets/profile_studio_portrait.png",
     profileThumb: "/assets/profile_preview.jpg",
   },
   about: {

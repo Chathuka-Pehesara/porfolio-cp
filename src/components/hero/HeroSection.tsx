@@ -15,13 +15,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const { hero } = PORTFOLIO_DATA;
   const [activeTitleIdx, setActiveTitleIdx] = useState(0);
 
+  // Exact name letter boxes preserved
   const firstWordLetters = "CHATHUKA".split("");
   const secondWordLetters = "PEHESARA".split("");
 
+  // Professional roles with AI Developer as the prominent main role
   const cleanTitles = [
-    { title: "Full-Stack Developer", icon: Code2, accent: "text-teal-accent" },
-    { title: "AI Developer", icon: Bot, accent: "text-champagne-accent" },
-    { title: "AI Cinematic Video Creator", icon: Film, accent: "text-ice-accent" }
+    { title: "AI Developer", icon: Bot, accent: "text-teal-accent", label: "Main Role" },
+    { title: "Full-Stack Developer", icon: Code2, accent: "text-champagne-accent", label: "Engineering" },
+    { title: "AI Cinematic Video Creator", icon: Film, accent: "text-ice-accent", label: "Visual Media" }
   ];
 
   useEffect(() => {
@@ -34,26 +36,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center items-center px-4 md:px-8 pt-28 pb-16 overflow-hidden select-none"
+      className="relative min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-28 pb-16 overflow-hidden select-none"
     >
-      {/* Top Academic Status Badge (Clean typography, no unnecessary dots) */}
+      {/* 1. Professional Identity Eyebrow Badge */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="inline-flex items-center px-4 py-1.5 rounded-full border border-ivory-200/10 bg-midnight-800/80 backdrop-blur-md mb-8"
+        className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-ivory-200/10 bg-midnight-800/85 backdrop-blur-md mb-8 sm:mb-10 shadow-sm"
       >
-        <span className="text-xs font-mono text-muted tracking-wide">
-          SLIIT AI Researcher / Cognitive &amp; Full-Stack Systems
+        <span className="text-xs font-mono text-muted tracking-wider">
+          AI Researcher / Full-Stack Developer
         </span>
       </motion.div>
 
-      {/* Main Grid: Typography & Portrait */}
-      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center z-10">
-        {/* Left Column: Signature Typography & Presentation */}
-        <div className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left">
-          {/* Word Row 1: CHATHUKA — Explicit 8-column locked grid */}
-          <div className="w-full max-w-[560px] grid grid-cols-8 gap-1.5 sm:gap-2 mb-2 sm:mb-2.5">
+      {/* 2. Main Content & Profile Grid */}
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center z-10">
+        {/* Left Column: Signature Name Typography & Professional Identity */}
+        <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+
+          {/* Word Row 1: CHATHUKA — Explicit 8-column locked grid preserved exactly */}
+          <div className="w-full max-w-[560px] grid grid-cols-8 gap-1 sm:gap-1.5 md:gap-2 mb-2 sm:mb-2.5">
             {firstWordLetters.map((char, idx) => (
               <motion.div
                 key={`first-${idx}`}
@@ -69,8 +72,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 }}
                 className="relative group cursor-pointer aspect-[4/5] flex items-center justify-center"
               >
-                <div className="w-full h-full rounded-lg border border-ivory-200/8 bg-midnight-800/75 backdrop-blur-sm flex items-center justify-center transition-all duration-300 transform group-hover:-translate-y-1 group-hover:border-teal-accent/40 group-hover:bg-midnight-700/80 shadow-sm overflow-hidden">
-                  <span className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white select-none leading-none">
+                <div className="w-full h-full rounded-md sm:rounded-lg border border-ivory-200/8 bg-midnight-800/75 backdrop-blur-sm flex items-center justify-center transition-all duration-300 transform group-hover:-translate-y-1 group-hover:border-teal-accent/40 group-hover:bg-midnight-700/80 shadow-sm overflow-hidden">
+                  <span className="text-xl xs:text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white select-none leading-none">
                     {char}
                   </span>
                 </div>
@@ -78,8 +81,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          {/* Word Row 2: PEHESARA — Explicit 8-column locked grid, perfectly aligned with row 1 */}
-          <div className="w-full max-w-[560px] grid grid-cols-8 gap-1.5 sm:gap-2 mb-6 sm:mb-7">
+          {/* Word Row 2: PEHESARA — Explicit 8-column locked grid preserved exactly */}
+          <div className="w-full max-w-[560px] grid grid-cols-8 gap-1 sm:gap-1.5 md:gap-2 mb-6 sm:mb-7">
             {secondWordLetters.map((char, idx) => (
               <motion.div
                 key={`second-${idx}`}
@@ -95,8 +98,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 }}
                 className="relative group cursor-pointer aspect-[4/5] flex items-center justify-center"
               >
-                <div className="w-full h-full rounded-lg border border-ivory-200/8 bg-midnight-800/75 backdrop-blur-sm flex items-center justify-center transition-all duration-300 transform group-hover:-translate-y-1 group-hover:border-champagne-accent/40 group-hover:bg-midnight-700/80 shadow-sm overflow-hidden">
-                  <span className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white select-none leading-none">
+                <div className="w-full h-full rounded-md sm:rounded-lg border border-ivory-200/8 bg-midnight-800/75 backdrop-blur-sm flex items-center justify-center transition-all duration-300 transform group-hover:-translate-y-1 group-hover:border-champagne-accent/40 group-hover:bg-midnight-700/80 shadow-sm overflow-hidden">
+                  <span className="text-xl xs:text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white select-none leading-none">
                     {char}
                   </span>
                 </div>
@@ -104,36 +107,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          {/* Rotating Professional Titles (Clean typography, no unnecessary dots) */}
+          {/* Main Role Display with Clean Animated Capability Switcher */}
           <div className="h-10 sm:h-11 overflow-hidden flex items-center mb-4">
             <AnimatePresence mode="wait">
               {(() => {
-                const CurrentIcon = cleanTitles[activeTitleIdx].icon;
+                const current = cleanTitles[activeTitleIdx];
+                const CurrentIcon = current.icon;
                 return (
                   <motion.div
                     key={activeTitleIdx}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.3 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
                     className="flex items-center gap-2.5 text-base sm:text-xl font-display font-medium"
                   >
-                    <CurrentIcon className={`w-4 h-4 ${cleanTitles[activeTitleIdx].accent}`} />
-                    <span className={cleanTitles[activeTitleIdx].accent}>
-                      {cleanTitles[activeTitleIdx].title}
+                    <CurrentIcon className={`w-4 h-4 ${current.accent}`} />
+                    <span className={current.accent}>
+                      {current.title}
                     </span>
+                    {current.title === "AI Developer" && (
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/10 border border-teal-accent/25 text-teal-accent">
+                        Primary Role
+                      </span>
+                    )}
                   </motion.div>
                 );
               })()}
             </AnimatePresence>
           </div>
 
-          {/* Tagline */}
+          {/* Exact Personal Statement (Preserved without generic marketing language) */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="text-base sm:text-lg text-muted font-sans font-normal max-w-2xl mb-8 leading-relaxed"
+            className="text-base sm:text-lg text-ivory-200/90 font-sans font-light max-w-2xl mb-8 sm:mb-9 leading-relaxed"
           >
             &ldquo;{hero.tagline}&rdquo;
           </motion.p>
@@ -143,14 +152,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.8 }}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4"
           >
             <button
               onClick={() => {
                 soundFx.playClick();
                 onNavigate('projects');
               }}
-              className="px-7 py-3 rounded-full bg-teal-accent text-midnight-950 font-display font-semibold text-xs tracking-wider uppercase shadow-sm hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center gap-2 group"
+              className="px-7 py-3 rounded-full bg-teal-accent text-midnight-950 font-display font-semibold text-xs tracking-wider uppercase shadow-md hover:brightness-105 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center gap-2 group"
             >
               <span>Explore My Work</span>
               <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
@@ -169,40 +178,64 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           </motion.div>
         </div>
 
-        {/* Right Column: Studio Portrait in Refined Frame (No decorative status dots) */}
+        {/* Right Column: Refined Profile Card with Subtle Teal Ambient Glow */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.35 }}
-          className="lg:col-span-4 flex justify-center relative"
+          className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end relative"
         >
-          <div className="relative w-72 sm:w-80 md:w-92 rounded-2xl border border-ivory-200/10 bg-midnight-800/80 backdrop-blur-xl p-3 shadow-xl overflow-hidden group">
-            {/* Header Status Bar (Clean typography, removed decorative dot) */}
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-ivory-200/8 px-2 text-[10px] font-mono text-muted">
-              <span>A Little About Me</span>
-              <span className="text-muted-subtle">Chathuka Pehesara</span>
+          {/* Subtle Ambient Teal Halo behind Card */}
+          <div className="absolute -inset-2 sm:-inset-3 rounded-3xl bg-teal-accent/12 blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none -z-10" />
+
+          {/* Profile Card Container */}
+          <div className="group relative w-72 sm:w-80 md:w-88 rounded-2xl border border-ivory-200/12 bg-midnight-800/85 backdrop-blur-xl p-2.5 sm:p-3 shadow-2xl transition-all duration-500 hover:border-teal-accent/35">
+            {/* Header Status Bar (Clean Professional Identification) */}
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-ivory-200/8 px-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-accent shadow-[0_0_6px_rgba(102,183,176,0.8)]" />
+                <span className="text-xs font-mono font-medium text-ivory-200 tracking-wide">
+                  AI Researcher &amp; Developer
+                </span>
+              </div>
+              <span className="text-[10px] font-mono text-muted tracking-wide">
+                SLIIT &middot; Colombo
+              </span>
             </div>
 
-            {/* Studio Cutout Portrait */}
-            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-b from-midnight-700 to-midnight-950 flex items-end justify-center">
+            {/* Studio Cutout Portrait Viewport */}
+            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-b from-[#131E2E] via-midnight-800 to-midnight-950 flex items-end justify-center">
+              {/* Scaled & Positioned Portrait to Minimize Dead Headroom */}
               <Image
                 src={hero.profileStudio}
                 alt="Chathuka Pehesara"
                 fill
                 priority
-                sizes="(max-width: 768px) 280px, 384px"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 380px"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-midnight-950 via-transparent to-transparent opacity-75" />
+              {/* Bottom Vignette for Balanced Text Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-t from-midnight-950/95 via-midnight-950/30 to-transparent pointer-events-none" />
 
-              {/* Studio Metadata Strip */}
-              <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-midnight-900/90 backdrop-blur-md border border-ivory-200/10">
-                <div className="text-xs font-display font-semibold text-ivory-200">
-                  Chathuka Pehesara
+              {/* Information Panel at Bottom - Zero Overlap Layout */}
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 p-3 rounded-xl bg-midnight-950/90 backdrop-blur-xl border border-ivory-200/10 shadow-2xl flex flex-col gap-1.5">
+                {/* Line 1: Full Name & Location Badge */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-display font-semibold text-white tracking-wide truncate">
+                    Chathuka Pehesara
+                  </span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-midnight-800/90 border border-ivory-200/10 text-[10px] font-mono text-muted tracking-wide shrink-0">
+                    Colombo, LK
+                  </span>
                 </div>
-                <div className="text-[10px] font-mono text-teal-accent">
-                  BSc (Hons) AI / SLIIT
+
+                {/* Line 2: Degree & University on Dedicated Line */}
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-teal-accent">
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-accent shrink-0 shadow-[0_0_6px_rgba(102,183,176,0.8)]" />
+                  <span className="text-teal-accent truncate">BSc (Hons) AI</span>
+                  <span className="text-ivory-200/30">&middot;</span>
+                  <span className="text-muted truncate">SLIIT</span>
                 </div>
               </div>
             </div>
