@@ -3,10 +3,13 @@ export interface Project {
   number: string;
   title: string;
   subtitle: string;
+  shortDesc?: string;
   description: string;
   category: 'AI & MACHINE LEARNING' | 'WEB APPLICATIONS' | 'CREATIVE WORKS';
   technologies: string[];
   imageUrl: string;
+  frontImageUrl?: string;
+  detailImageUrl?: string;
   githubUrl?: string;
   liveUrl?: string;
   youtubeUrl?: string;
@@ -61,12 +64,12 @@ export const PORTFOLIO_DATA = {
   },
   about: {
     headline: "BEYOND THE DIGITAL FRONTIER",
-    summary: "Currently pursuing a BSc (Hons) in Artificial Intelligence at SLIIT. I specialize in developing full-stack web and mobile systems, integrating machine learning pipelines, and crafting clean, responsive, and performance-optimized user interfaces.",
+    summary: "I'm pursuing a BSc (Hons) in Artificial Intelligence at SLIIT, with a passion for building intelligent systems and meaningful digital experiences. I enjoy exploring machine learning, developing full-stack applications, and bringing creative ideas to life through technology.",
     pillars: [
       {
         title: "Web Development",
         role: "Full-Stack Architect",
-        description: "Crafting beautiful, production-grade applications with modern full-stack tools, React, Express, and databases.",
+        description: "Building scalable, responsive web applications using modern frontend and backend technologies, with a focus on usability, performance, and maintainability.",
         icon: "Globe",
         glow: "cyan",
         tags: ["React", "Next.js", "Node.js", "Express", "PostgreSQL", "MongoDB"]
@@ -74,7 +77,7 @@ export const PORTFOLIO_DATA = {
       {
         title: "AI/ML Solutions",
         role: "Cognitive Engineer",
-        description: "Designing, training, and integrating deep learning neural networks, RAG pipelines, and LLM structures.",
+        description: "Developing intelligent solutions through machine learning, deep learning, LLM integrations, and retrieval-augmented generation.",
         icon: "Cpu",
         glow: "violet",
         tags: ["PyTorch", "TensorFlow", "LangChain", "Gemini AI", "RAG Pipelines"]
@@ -82,10 +85,10 @@ export const PORTFOLIO_DATA = {
       {
         title: "Cinematic AI Videos",
         role: "Visual Storyteller",
-        description: "Creating high-fidelity digital narratives, VFX motion graphics, and AI-powered audio-video generation.",
+        description: "Creating cinematic visual experiences through generative AI, visual effects, motion graphics, and AI-powered video production.",
         icon: "Video",
         glow: "amber",
-        tags: ["Runway ML", "Kling AI", "Sora", "After Effects", "ComfyUI"]
+        tags: ["Google Flow", "Pippit AI", "Sora", "Capcut", "Canva"]
       }
     ],
     statistics: [
@@ -100,191 +103,205 @@ export const PORTFOLIO_DATA = {
       id: "development",
       name: "DEVELOPMENT",
       badge: "Core Engineering",
-      description: "Scalable client-server architectures, low-latency microservices, responsive interfaces, and relational/document databases.",
+      description: "Building scalable applications with modern frontend, backend, and database technologies.",
       skills: [
-        { name: "React", level: "Production", icon: "Code2", description: "Modern hooks, concurrent rendering, context architecture" },
-        { name: "Next.js", level: "Production", icon: "Layers", description: "App Router, SSR, Server Actions, edge optimization" },
+        { name: "React", level: "Production", icon: "Code2", description: "Modern hooks, reusable components, and state management." },
+        { name: "Next.js", level: "Production", icon: "Layers", description: "App Router, SSR, Server Actions, and optimization." },
         { name: "Node.js", level: "Backend", icon: "Server", description: "Event-driven runtime, scalable asynchronous engines" },
-        { name: "Python", level: "Data / AI", icon: "Terminal", description: "Scientific computing, automation, ML training scripts" },
-        { name: "PostgreSQL", level: "Relational DB", icon: "Database", description: "ACID transactions, indexed schemas, complex joins" },
-        { name: "MongoDB", level: "Document DB", icon: "HardDrive", description: "Aggregations, dynamic schemata, horizontal scaling" },
-        { name: "Docker", level: "DevOps", icon: "Box", description: "Containerized deployment pipelines, environment parity" },
-        { name: "REST APIs", level: "Architecture", icon: "Network", description: "Robust stateless protocols, authentication, OpenAPI" },
+        { name: "Python", level: "Data / AI", icon: "Terminal", description: "Automation, data processing, and ML workflows." },
+        { name: "PostgreSQL", level: "Relational DB", icon: "Database", description: "Relational schemas, transactions, and query optimization." },
+        { name: "MongoDB", level: "Document DB", icon: "HardDrive", description: "Document databases, aggregation, and flexible schemas." },
+        { name: "Docker", level: "DevOps", icon: "Box", description: "Containerization and deployment environments." },
+        { name: "REST APIs", level: "Architecture", icon: "Network", description: "Stateless endpoints, authentication, and API documentation." },
       ]
     },
     {
       id: "ai-ml",
       name: "AI & MACHINE LEARNING",
       badge: "Neural Systems",
-      description: "Autonomous reasoning agents, computer vision classifiers, multimodal diffusion workflows, and context-aware LLMs.",
+      description: "Building intelligent solutions with machine learning, deep learning, generative AI, and language models.",
       skills: [
-        { name: "TensorFlow", level: "Deep Learning", icon: "Activity", description: "Gradient computation, model training, graph execution" },
-        { name: "PyTorch", level: "Neural Networks", icon: "Cpu", description: "Dynamic computation graphs, CNN vision classifiers" },
-        { name: "LangChain", level: "Agent Orchestration", icon: "GitFork", description: "Sequential chains, memory vectors, tool calling" },
-        { name: "OpenAI API", level: "LLM Integration", icon: "Sparkles", description: "Structured outputs, function calling, embeddings" },
-        { name: "Hugging Face", level: "Model Ecosystem", icon: "Share2", description: "Transformers, open-weights finetuning, inference" },
-        { name: "ComfyUI", level: "Node Diffusion", icon: "Workflow", description: "Node-based generative pipelines, ControlNet conditioning" },
-        { name: "Stable Diffusion", level: "Image Synthesis", icon: "Eye", description: "Latent diffusion models, LoRA adaptation, checkpoints" },
+        { name: "TensorFlow", level: "Deep Learning", icon: "Activity", description: "Neural network training, model optimization, and deployment" },
+        { name: "PyTorch", level: "Neural Networks", icon: "Cpu", description: "Deep learning, computer vision, and model development" },
+        { name: "LangChain", level: "Agent Orchestration", icon: "GitFork", description: "LLM workflows, tool calling, and AI agents" },
+        { name: "OpenAI API", level: "LLM Integration", icon: "Sparkles", description: "Model integration, structured outputs, and embeddings" },
+        { name: "Hugging Face", level: "Model Ecosystem", icon: "Share2", description: "Pretrained models, Transformers, and model inference" },
+        { name: "ComfyUI", level: "Node Diffusion", icon: "Workflow", description: "Node-based image generation and diffusion workflows" },
+        { name: "Stable Diffusion", level: "Image Synthesis", icon: "Eye", description: "AI image generation, prompt control, and image variation" },
       ]
     },
     {
       id: "creative",
       name: "CREATIVE TOOLS",
       badge: "Digital Cinema",
-      description: "Generative video diffusion, high-fidelity VFX compositions, procedural motion graphics, and neural audio synthesis.",
+      description: "Creating engaging visual stories through AI-generated media, video editing, and motion graphics.",
       skills: [
-        { name: "Runway ML", level: "Gen-3 Motion", icon: "Film", description: "Camera motion controls, video-to-video style transfer" },
-        { name: "Kling AI", level: "Temporal Video", icon: "Video", description: "High-frame-rate physics simulation, character consistency" },
-        { name: "Sora", level: "Hyper-Realism", icon: "Maximize2", description: "High-coherence cinematic sequences, photorealistic lighting" },
-        { name: "Adobe Premiere", level: "Post-Production", icon: "Sliders", description: "Pacing, multi-track audio engineering, color timing" },
-        { name: "After Effects", level: "VFX & Motion", icon: "Wand2", description: "3D camera tracking, particle systems, optical flares" },
-        { name: "ElevenLabs", level: "Voice Synthesis", icon: "Volume2", description: "Neural voice cloning, emotion control, dynamic delivery" },
+        { name: "Google Veo", level: "AI Video Generation", icon: "Film", description: "Cinematic AI video generation" },
+        { name: "Canva", level: "Visual Design", icon: "Video", description: "Visual design and creative content" },
+        { name: "Sora", level: "Generative Cinema", icon: "Maximize2", description: "AI-generated videos and cinematic visual storytelling" },
+        { name: "CapCut", level: "Video Editing", icon: "Sliders", description: "Video editing, effects, and captions" },
+        { name: "Pippit AI", level: "AI Content Creation", icon: "Wand2", description: "Story generation and visual storytelling" },
+        { name: "ElevenLabs", level: "Voice Generation", icon: "Volume2", description: "AI voice generation, realistic speech, and voice design" },
       ]
     }
   ],
   projects: [
     {
-      id: "decision-simulator",
+      id: "government-service-navigator",
       number: "01",
-      title: "Decision-Simulator-AI",
-      subtitle: "Cognitive Modeling & Behavioral Science Engine",
-      description: "Cognitive-modeling and decision-science simulator utilizing Gemini AI agents, multi-perspective bias analysis, and an interactive telemetry GUI.",
+      title: "Government Service Navigator",
+      subtitle: "GovTech Citizen AI Portal",
+      shortDesc: "Automated public service discovery, eligibility assessment, and municipal document verification.",
+      description: "A GovTech platform built to make government services easier for citizens to access and manage. It combines AI-assisted service discovery, eligibility assessment, document verification, and application processing with dedicated administrative dashboards, helping connect citizens and public officers through a more accessible and efficient digital experience.",
       category: "AI & MACHINE LEARNING",
-      technologies: ["React Native", "Expo", "Gemini AI", "Express", "Node.js"],
-      imageUrl: "/assets/projects/project_decision_simulator.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara/Decision-Simulator-AI",
+      technologies: [
+        "ASP.NET Core",
+        "C#",
+        "Flutter",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "pgvector",
+        "Groq AI",
+        "SignalR",
+        "Electron"
+      ],
+      imageUrl: "/assets/projects/gsn.jpg",
+      frontImageUrl: "/assets/projects/gsn.jpg",
+      detailImageUrl: "/assets/projects/gsn.jpg",
+      githubUrl: "https://github.com/Chathuka-Pehesara/Government_Service_Navigator_New",
       highlights: [
-        "Simulates complex multi-agent cognitive decision paths",
-        "Evaluates cognitive biases with Gemini AI natural language agents",
-        "Dual terminal GUI interface and reactive client views"
+        "Built a four-agent AI workflow to support service discovery, eligibility assessment, document verification, and application preparation",
+        "Connected citizen-facing mobile applications with administrative dashboards, allowing officers to review and manage applications",
+        "Integrated real-time application tracking, digital payments, appointment scheduling, and automated notifications"
       ]
     },
     {
-      id: "booklink",
+      id: "innovation-collaboration-hub",
       number: "02",
-      title: "BooKlink Book Club",
-      subtitle: "Social Book Discovery & Reading Community Platform",
-      description: "Full-stack web and mobile application connecting book lovers with discovery, organization, and real-time social sharing features.",
-      category: "WEB APPLICATIONS",
-      technologies: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
-      imageUrl: "/assets/projects/project_booklink.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara/BooKlink-web_mobile",
-      highlights: [
-        "End-to-end user authentication, shelves, and review pipelines",
-        "Integrated real-time reading progress and discussion circles",
-        "Cross-platform responsive design supporting mobile and desktop"
-      ]
-    },
-    {
-      id: "snake-venom",
-      number: "03",
-      title: "Snake Venom Classifier",
-      subtitle: "Deep Learning Medical Computer Vision Classifier",
-      description: "Clinical computer vision application deploying PyTorch and convolutional neural networks to classify snake specimens with confidence scoring.",
+      title: "Innovation Collaboration Hub",
+      subtitle: "Student Team Matchmaking Platform",
+      shortDesc: "AI-assisted student team matching, idea evaluation, and personalized mentor guidance.",
+      description: "A collaborative platform designed to help students turn their ideas into meaningful projects by connecting them with teammates who share complementary skills and interests. It brings together AI-assisted team matching, idea evaluation, and personalized mentorship to support collaboration and encourage student-led innovation.",
       category: "AI & MACHINE LEARNING",
-      technologies: ["Python", "PyTorch", "ResNet-50", "OpenCV", "Flask"],
-      imageUrl: "/assets/projects/project_snake_classifier.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara/snake-venom-classifier",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Gemini AI",
+        "Docker",
+        "Redis",
+        "Socket.io"
+      ],
+      imageUrl: "/assets/projects/collabaration_hub.jpg",
+      frontImageUrl: "/assets/projects/collabaration_hub.jpg",
+      detailImageUrl: "/assets/projects/collabaration_hub.jpg",
+      githubUrl: "https://github.com/Chathuka-Pehesara/Innovation-Collaboration-Hub-",
       highlights: [
-        "Trained CNN on diverse herpetological datasets with 98.6% accuracy",
-        "Instant diagnostic hazard classification with confidence breakdown",
-        "Emergency clinical protocols and first-aid antivenom integration"
-      ]
-    },
-    {
-      id: "embercrown-reel",
-      number: "04",
-      title: "EmberCrown Cinematic Reel",
-      subtitle: "AI Narrative Cinema & High-Fidelity Motion Showcase",
-      description: "Motion graphics and AI-driven video synthesis bringing together high-fidelity design concepts, temporal video diffusion, VFX, and audio narration.",
-      category: "CREATIVE WORKS",
-      technologies: ["Runway Gen-3", "Kling AI", "After Effects", "ElevenLabs"],
-      imageUrl: "/assets/projects/project_embercrown.png",
-      youtubeUrl: "https://youtube.com/@EmberCrownStudios",
-      highlights: [
-        "Cinematic narrative synthesis blending Gen-AI and motion graphics",
-        "Custom 3D optical flare compositions and spatial sound design",
-        "Signature reel for the EmberCrown Studios universe"
-      ]
-    },
-    {
-      id: "neuromatrix-rag",
-      number: "05",
-      title: "NeuroMatrix RAG Hub",
-      subtitle: "Multi-Vector Enterprise Semantic Search Agent",
-      description: "Enterprise multi-vector knowledge hub combining dense embeddings, BM25 sparse search, and reranking agents for grounded LLM synthesis.",
-      category: "AI & MACHINE LEARNING",
-      technologies: ["Python", "LangChain", "Qdrant", "OpenAI Embeddings", "FastAPI"],
-      imageUrl: "/assets/projects/project_neuromatrix_rag.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara",
-      highlights: [
-        "Hybrid dense-sparse retrieval with sub-40ms P99 latency",
-        "Hallucination guardrails and automated citation verification",
-        "High-dimensional vector cluster visualizer and chunk inspector"
-      ]
-    },
-    {
-      id: "apexcloud",
-      number: "06",
-      title: "ApexCloud Observability",
-      subtitle: "Kubernetes Mesh & Distributed Telemetry Console",
-      description: "Production observability platform monitoring containerized microservices, ingress request rates, cluster health, and OpenTelemetry distributed traces.",
-      category: "WEB APPLICATIONS",
-      technologies: ["Next.js", "TypeScript", "Docker", "Kubernetes", "Prometheus"],
-      imageUrl: "/assets/projects/project_apexcloud.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara",
-      highlights: [
-        "Live distributed tracing across multi-zone Kubernetes clusters",
-        "Interactive real-time CPU, memory, and ingress telemetry graphs",
-        "Microservice dependency mesh with automated SLA breach alerts"
+        "Developed AI-assisted team matching based on student skills, interests, and project requirements",
+        "Integrated AI-powered idea evaluation, skill extraction, and conversational mentorship",
+        "Organized the platform into dedicated frontend, backend, AI, and infrastructure services"
       ]
     },
     {
       id: "visionflow",
-      number: "07",
+      number: "03",
       title: "VisionFlow Edge AI",
-      subtitle: "TensorRT Video Analytics & Object Tracking",
-      description: "High-throughput edge computing video pipeline running YOLO and TensorRT on embedded hardware for real-time multi-camera tracking.",
+      subtitle: "Edge Video Analytics System",
+      shortDesc: "High-throughput multi-stream camera tracking powered by YOLO and TensorRT hardware acceleration.",
+      description: "An edge AI video analytics project designed to process multiple camera streams and track objects in real time. It combines YOLO-based object detection with TensorRT acceleration to explore efficient computer vision processing on embedded hardware.",
       category: "AI & MACHINE LEARNING",
       technologies: ["Python", "TensorRT", "CUDA", "YOLOv8", "OpenCV"],
-      imageUrl: "/assets/projects/project_visionflow.png",
+      imageUrl: "/assets/projects/vision_classification.jpg",
+      frontImageUrl: "/assets/projects/vision_classification.jpg",
+      detailImageUrl: "/assets/projects/vision_classification.jpg",
       githubUrl: "https://github.com/Chathuka-Pehesara",
       highlights: [
-        "8.2ms inference latency with hardware-accelerated TensorRT FP16",
-        "Multi-stream 60 FPS video tracking across quad camera feeds",
-        "Class proportion analytics and automated perimeter boundary checks"
+        "Implemented hardware-accelerated object detection using YOLO and TensorRT",
+        "Explored multi-camera video processing and real-time object tracking",
+        "Developed video analytics for object distribution and automated perimeter monitoring"
       ]
     },
     {
-      id: "synapsestudio",
-      number: "08",
-      title: "SynapseStudio Audio",
-      subtitle: "Neural Voice Synthesis & Spectral Mastering Suite",
-      description: "Digital audio workstation and neural voice synthesis environment featuring spectral waterfall visualization, vocal cloning, and multi-stem mixing.",
-      category: "CREATIVE WORKS",
-      technologies: ["Web Audio API", "ElevenLabs", "Tone.js", "Python", "DSP"],
-      imageUrl: "/assets/projects/project_synapsestudio.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara",
+      id: "decision-simulator",
+      number: "04",
+      title: "Decision-Simulator-AI",
+      subtitle: "Cognitive Multi-Agent Simulator",
+      shortDesc: "Simulates decision scenarios across diverse perspectives to analyze cognitive bias patterns.",
+      description: "An AI-powered simulation platform that explores how different perspectives, cognitive biases, and reasoning patterns influence decision-making. It uses Gemini AI agents to analyze decision scenarios and presents their reasoning through an interactive interface, offering a practical way to explore human-like decision processes.",
+      category: "AI & MACHINE LEARNING",
+      technologies: ["React Native", "Expo", "Gemini AI", "Express", "Node.js"],
+      imageUrl: "/assets/projects/decision_simulator.jpg",
+      frontImageUrl: "/assets/projects/decision_simulator.jpg",
+      detailImageUrl: "/assets/projects/decision_simulator.jpg",
+      githubUrl: "https://github.com/Chathuka-Pehesara/Decision-Simulator-AI",
       highlights: [
-        "Real-time spectral waterfall and formant visualizer",
-        "4-stem neural channel mixer with gain faders and audio FX",
-        "Custom emotion-conditioned voice cloning and dynamic pitch glide"
+        "Simulates decision-making scenarios through multiple AI-driven perspectives",
+        "Explores cognitive biases and reasoning patterns using Gemini AI agents",
+        "Presents simulation results through interactive visualizations and telemetry views"
       ]
     },
     {
-      id: "nipun-erp",
-      number: "09",
-      title: "Nipun Logistics ERP",
-      subtitle: "Commercial Multi-Warehouse Supply Chain Ledger",
-      description: "Enterprise resource planning and multi-depot inventory ledger with real-time consignment dispatch tracking, purchase orders, and supplier metrics.",
+      id: "snake-venom",
+      number: "05",
+      title: "Snake Venom Classifier",
+      subtitle: "Medical Deep Learning Vision",
+      shortDesc: "Computer vision classifier identifying venomous snake species from photos with confidence scores.",
+      description: "A computer vision project that uses deep learning to identify snake species from images. Built with PyTorch and image-processing tools, the application analyzes uploaded images and presents classification results with confidence scores through an accessible web interface.",
+      category: "AI & MACHINE LEARNING",
+      technologies: ["Python", "PyTorch", "ResNet-50", "OpenCV", "Flask"],
+      imageUrl: "/assets/projects/snake_classifier.jpg",
+      frontImageUrl: "/assets/projects/snake_classifier.jpg",
+      detailImageUrl: "/assets/projects/snake_classifier.jpg",
+      githubUrl: "https://github.com/Chathuka-Pehesara/snake-venom-classifier",
+      highlights: [
+        "Trained a ResNet-50-based image classification model using snake image datasets",
+        "Developed an image analysis workflow that presents predicted classes and confidence scores",
+        "Created a web interface that allows users to submit images and view classification results"
+      ]
+    },
+    {
+      id: "booklink",
+      number: "06",
+      title: "BooKlink Book Club",
+      subtitle: "Social Reading & Community Platform",
+      shortDesc: "Interactive digital bookshelves, reading progress tracking, and community discussion spaces.",
+      description: "A web and mobile platform that brings book lovers together to discover books, organize their reading lists, and share their experiences. It combines personal book collections with social features, creating a connected space where readers can explore new titles and engage with a reading community.",
       category: "WEB APPLICATIONS",
-      technologies: ["React", "PostgreSQL", "Node.js", "Prisma", "TailwindCSS"],
-      imageUrl: "/assets/projects/project_nipun_erp.png",
-      githubUrl: "https://github.com/Chathuka-Pehesara",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
+      imageUrl: "/assets/projects/booklink.jpg",
+      frontImageUrl: "/assets/projects/booklink.jpg",
+      detailImageUrl: "/assets/projects/booklink.jpg",
+      githubUrl: "https://github.com/Chathuka-Pehesara/BooKlink-web_mobile",
       highlights: [
-        "High-concurrency ACID inventory transactions across regional depots",
-        "Automated consignment status workflows and verification checks",
-        "Financial auditing ledger with instant purchase order reconciliation"
+        "Implemented user authentication, personal bookshelves, and book review features",
+        "Developed reading progress and discussion features to encourage community interaction",
+        "Created a responsive experience for accessing the platform across mobile and desktop devices"
+      ]
+    },
+    {
+      id: "embercrown-reel",
+      number: "07",
+      title: "EmberCrown Cinematic Reel",
+      subtitle: "AI Visual Cinema & VFX Production",
+      shortDesc: "Generative cinema production combining AI video workflows, custom motion VFX, and audio design.",
+      description: "A cinematic creative project combining AI-generated visuals, motion graphics, visual effects, and sound design to bring a distinctive creative concept to life. It explores how emerging AI tools can support visual storytelling and add new possibilities to cinematic production.",
+      category: "CREATIVE WORKS",
+      technologies: ["Runway Gen-3", "Kling AI", "After Effects", "ElevenLabs"],
+      imageUrl: "/assets/projects/ember_crown.jpg",
+      frontImageUrl: "/assets/projects/ember_crown.jpg",
+      detailImageUrl: "/assets/projects/ember_crown.jpg",
+      youtubeUrl: "https://youtube.com/@EmberCrownStudios",
+      highlights: [
+        "Combined AI-generated video sequences with custom motion graphics",
+        "Created cinematic visual effects, transitions, and sound design elements",
+        "Developed a signature visual showcase for the EmberCrown Studios identity"
       ]
     }
   ] as Project[],
