@@ -193,13 +193,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             {/* Header Status Bar (Clean Professional Identification) */}
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-ivory-200/8 px-2">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-accent shadow-[0_0_6px_rgba(102,183,176,0.8)]" />
                 <span className="text-xs font-mono font-medium text-ivory-200 tracking-wide">
-                  AI Researcher &amp; Developer
+                  Developer Profile
                 </span>
               </div>
               <span className="text-[10px] font-mono text-muted tracking-wide">
-                SLIIT &middot; Colombo
+                SLIIT
               </span>
             </div>
 
@@ -212,7 +211,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 fill
                 priority
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 380px"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-[center_20%] scale-[1.14] transition-transform duration-700 group-hover:scale-[1.18]"
               />
 
               {/* Bottom Vignette for Balanced Text Contrast */}
@@ -226,16 +225,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                     Chathuka Pehesara
                   </span>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-midnight-800/90 border border-ivory-200/10 text-[10px] font-mono text-muted tracking-wide shrink-0">
-                    Colombo, LK
+                    Galle, LK
                   </span>
                 </div>
 
                 {/* Line 2: Degree & University on Dedicated Line */}
                 <div className="flex items-center gap-1.5 text-[11px] font-mono text-teal-accent">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal-accent shrink-0 shadow-[0_0_6px_rgba(102,183,176,0.8)]" />
                   <span className="text-teal-accent truncate">BSc (Hons) AI</span>
-                  <span className="text-ivory-200/30">&middot;</span>
-                  <span className="text-muted truncate">SLIIT</span>
                 </div>
               </div>
             </div>
