@@ -13,7 +13,6 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const { hero } = PORTFOLIO_DATA;
-  const [activeTitleIdx, setActiveTitleIdx] = useState(0);
 
   // Exact name letter boxes preserved
   const firstWordLetters = "CHATHUKA".split("");
@@ -21,17 +20,63 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
   // Professional roles with AI Developer as the prominent main role
   const cleanTitles = [
-    { title: "AI Developer", icon: Bot, accent: "text-teal-accent", label: "Main Role" },
-    { title: "Full-Stack Developer", icon: Code2, accent: "text-champagne-accent", label: "Engineering" },
-    { title: "AI Cinematic Video Creator", icon: Film, accent: "text-ice-accent", label: "Visual Media" }
+    {
+      title: "AI Developer",
+      icon: Bot,
+      accent: "text-teal-accent",
+      cursorBg: "bg-teal-accent",
+      label: "Main Role"
+    },
+    {
+      title: "Full-Stack Developer",
+      icon: Code2,
+      accent: "text-champagne-accent",
+      cursorBg: "bg-champagne-accent",
+      label: "Engineering"
+    },
+    {
+      title: "AI Cinematic Video Creator",
+      icon: Film,
+      accent: "text-ice-accent",
+      cursorBg: "bg-ice-accent",
+      label: "Visual Media"
+    }
   ];
 
+  const [activeTitleIdx, setActiveTitleIdx] = useState(0);
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Typewriter effect loop
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTitleIdx((prev) => (prev + 1) % cleanTitles.length);
-    }, 3400);
-    return () => clearInterval(timer);
-  }, [cleanTitles.length]);
+    const currentFullTitle = cleanTitles[activeTitleIdx].title;
+    let timer: NodeJS.Timeout;
+
+    if (!isDeleting) {
+      if (displayText.length < currentFullTitle.length) {
+        timer = setTimeout(() => {
+          setDisplayText(currentFullTitle.slice(0, displayText.length + 1));
+        }, 85);
+      } else {
+        // Full title typed — pause so the user can read it comfortably
+        timer = setTimeout(() => {
+          setIsDeleting(true);
+        }, 2200);
+      }
+    } else {
+      if (displayText.length > 0) {
+        timer = setTimeout(() => {
+          setDisplayText(currentFullTitle.slice(0, displayText.length - 1));
+        }, 45);
+      } else {
+        // Finished deleting, transition to next role
+        setIsDeleting(false);
+        setActiveTitleIdx((prev) => (prev + 1) % cleanTitles.length);
+      }
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, activeTitleIdx, cleanTitles]);
 
   return (
     <section
@@ -107,34 +152,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          {/* Main Role Display with Clean Animated Capability Switcher */}
-          <div className="h-10 sm:h-11 overflow-hidden flex items-center mb-4">
-            <AnimatePresence mode="wait">
+          {/* Main Role Display with Realistic Typewriter Effect */}
+          <div className="h-10 sm:h-11 flex items-center mb-4">
+            <div className="flex items-center gap-2.5 text-base sm:text-xl font-display font-medium">
               {(() => {
                 const current = cleanTitles[activeTitleIdx];
                 const CurrentIcon = current.icon;
                 return (
-                  <motion.div
-                    key={activeTitleIdx}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3, ease: 'easeOut' }}
-                    className="flex items-center gap-2.5 text-base sm:text-xl font-display font-medium"
-                  >
-                    <CurrentIcon className={`w-4 h-4 ${current.accent}`} />
-                    <span className={current.accent}>
-                      {current.title}
+                  <>
+                    <CurrentIcon className={`w-4 h-4 sm:w-5 sm:h-5 ${current.accent} shrink-0`} />
+                    <span className={`${current.accent} tracking-tight`}>
+                      {displayText}
                     </span>
+                    {/* Blinking Terminal Cursor */}
+                    <motion.span
+                      animate={{ opacity: [1, 0, 1] }}
+                      transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
+                      className={`inline-block w-[2px] sm:w-[2.5px] h-4 sm:h-5 rounded-full ${current.cursorBg} shrink-0`}
+                    />
+                    {/* Primary Role Badge (shown when AI Developer is active) */}
                     {current.title === "AI Developer" && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/10 border border-teal-accent/25 text-teal-accent">
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/10 border border-teal-accent/25 text-teal-accent transition-opacity duration-300 ${
+                          displayText.length >= 2 ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
                         Primary Role
                       </span>
                     )}
-                  </motion.div>
+                  </>
                 );
               })()}
-            </AnimatePresence>
+            </div>
           </div>
 
           {/* Exact Personal Statement (Preserved without generic marketing language) */}
