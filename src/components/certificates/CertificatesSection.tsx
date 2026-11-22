@@ -146,7 +146,7 @@ export const CertificatesSection: React.FC = () => {
       <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-champagne-accent/20 bg-midnight-900/80 backdrop-blur-md text-champagne-accent text-xs font-mono tracking-wider uppercase mb-3 shadow-sm">
           <BookOpen className="w-3.5 h-3.5 text-champagne-accent" />
-          <span>04 / Spaceship Flight Log</span>
+          <span>04 / Starship Flight Log</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-white mb-2.5">
@@ -154,7 +154,7 @@ export const CertificatesSection: React.FC = () => {
         </h2>
 
         <p className="text-sm sm:text-base text-ivory-200/70 max-w-lg font-sans leading-relaxed">
-          A physical-style spacecraft flight log recording technical milestones, developer summits, and verified programs.
+          A spacecraft-inspired flight log documenting technical milestones, developer events, and professional achievements.
         </p>
       </div>
 
@@ -216,7 +216,7 @@ export const CertificatesSection: React.FC = () => {
                     <span>Table of Contents</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
-                    Index of Certified Missions &amp; Programs
+                    Index of Technical Achievements &amp; Programs
                   </h3>
                 </div>
 
@@ -238,40 +238,49 @@ export const CertificatesSection: React.FC = () => {
                   return (
                     <div
                       key={cert.id}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => {
                         soundFx.playClick();
                         setActivePageIndex(globalIdx);
                       }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          soundFx.playClick();
+                          setActivePageIndex(globalIdx);
+                        }
+                      }}
                       onMouseEnter={() => soundFx.playHover()}
-                      className="group relative px-4 sm:px-5 py-3.5 border-b border-ivory-200/8 last:border-b-0 hover:bg-ivory-200/[0.04] transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                      className="group relative px-3.5 sm:px-5 py-3.5 border-b border-ivory-200/8 last:border-b-0 hover:bg-ivory-200/[0.04] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-accent/50 focus-visible:bg-ivory-200/[0.04] transition-all duration-200 cursor-pointer flex items-center justify-between gap-2.5 sm:gap-4"
                     >
                       {/* Left Side: Number + Icon + Title Only */}
-                      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+                      <div className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1">
                         {/* Clean Monospace Page Number */}
-                        <span className="font-mono text-xs font-semibold text-champagne-accent shrink-0 w-7">
+                        <span className="font-mono text-[11px] sm:text-xs font-semibold text-champagne-accent shrink-0 w-6 sm:w-7">
                           [{pageNum}]
                         </span>
 
                         {/* Refined Human Design Icon (No AI candy box) */}
                         <IconComp
-                          className="w-4 h-4 text-champagne-accent/80 group-hover:text-teal-accent transition-colors shrink-0"
+                          className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne-accent/80 group-hover:text-teal-accent transition-colors shrink-0"
                           strokeWidth={1.75}
                         />
 
-                        {/* Title Only */}
-                        <h4 className="text-sm sm:text-base font-display font-medium text-white group-hover:text-teal-accent transition-colors truncate">
+                        {/* Title Only - truncated safely on small viewports */}
+                        <h4 className="text-xs sm:text-sm md:text-base font-display font-medium text-white group-hover:text-teal-accent transition-colors truncate">
                           {cert.title}
                         </h4>
                       </div>
 
                       {/* Right Side: Year | Page No > */}
-                      <div className="flex items-center gap-2.5 shrink-0 text-xs font-mono text-muted-subtle group-hover:text-teal-accent transition-colors pl-3">
-                        <span className="text-champagne-accent font-medium">
+                      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 text-[11px] sm:text-xs font-mono text-muted-subtle group-hover:text-teal-accent transition-colors pl-1.5 sm:pl-3">
+                        <span className="text-champagne-accent font-medium shrink-0">
                           {cert.year}
                         </span>
                         <span className="text-ivory-200/25 font-light">|</span>
-                        <span>p. {pageNum}</span>
-                        <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        <span className="shrink-0">p. {pageNum}</span>
+                        <ChevronRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </div>
                   );

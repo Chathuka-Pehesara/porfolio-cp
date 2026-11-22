@@ -183,7 +183,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.35 }}
-          className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end relative"
+          className="lg:col-span-5 xl:col-span-5 flex justify-center relative"
         >
           {/* Subtle Ambient Teal Halo behind Card */}
           <div className="absolute -inset-2 sm:-inset-3 rounded-3xl bg-teal-accent/12 blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none -z-10" />
@@ -191,7 +191,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           {/* Profile Card Container */}
           <div className="group relative w-72 sm:w-80 md:w-88 rounded-2xl border border-ivory-200/12 bg-midnight-800/85 backdrop-blur-xl p-2.5 sm:p-3 shadow-2xl transition-all duration-500 hover:border-teal-accent/35">
             {/* Header Status Bar (Clean Professional Identification) */}
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-ivory-200/8 px-2">
+            <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-ivory-200/8 px-2">
               <div className="flex items-center gap-1.5">
                 <span className="text-xs font-mono font-medium text-ivory-200 tracking-wide">
                   Developer Profile
@@ -204,14 +204,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
             {/* Studio Cutout Portrait Viewport */}
             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-b from-[#131E2E] via-midnight-800 to-midnight-950 flex items-end justify-center">
-              {/* Scaled & Positioned Portrait to Minimize Dead Headroom */}
+              {/* Centered Portrait with Natural Headroom Free Space */}
               <Image
                 src={hero.profileStudio}
                 alt="Chathuka Pehesara"
                 fill
                 priority
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 380px"
-                className="object-cover object-[center_20%] scale-[1.14] transition-transform duration-700 group-hover:scale-[1.18]"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
 
               {/* Bottom Vignette for Balanced Text Contrast */}
