@@ -90,8 +90,46 @@ export const JourneySection: React.FC = () => {
           transition={{ duration: 0.35 }}
           className="relative max-w-4xl"
         >
-          {/* Subtle Spine Line */}
-          <div className="absolute left-6 sm:left-8 top-0 bottom-0 w-[1px] bg-gradient-to-b from-teal-accent/40 via-champagne-accent/30 to-transparent" />
+          {/* Stylized Roadmap Flight Path Spine (Multi-Layer Telemetry Line) */}
+          <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-0 bottom-0 w-8 pointer-events-none flex justify-center z-0">
+            {/* 1. Ambient Glow Beam */}
+            <div className="absolute inset-y-0 w-[4px] bg-gradient-to-b from-teal-accent/30 via-champagne-accent/20 to-teal-accent/5 blur-[2px]" />
+
+            {/* 2. Main Precision Luminous Core Vector Line */}
+            <div className="absolute inset-y-0 w-[2px] bg-gradient-to-b from-teal-accent via-champagne-accent/70 to-transparent shadow-[0_0_10px_rgba(20,184,166,0.6)]" />
+
+            {/* 3. Secondary Dashed Telemetry Flight Guide */}
+            <div className="absolute inset-y-0 translate-x-[5px] w-[1px] border-r border-dashed border-teal-accent/30" />
+
+            {/* 4. Technical Ruler Measurement Ticks along the path */}
+            <div className="absolute inset-y-0 w-3.5 bg-[repeating-linear-gradient(to_bottom,transparent,transparent_18px,rgba(245,208,169,0.3)_18px,rgba(245,208,169,0.3)_20px)] opacity-70" />
+
+            {/* 5. Animated Luminous Pulse traveling down the roadmap */}
+            <motion.div
+              className="absolute w-[3px] h-28 bg-gradient-to-b from-transparent via-teal-accent to-transparent shadow-[0_0_14px_rgba(20,184,166,0.9)]"
+              animate={{
+                top: ['-10%', '100%'],
+                opacity: [0, 1, 1, 0]
+              }}
+              transition={{
+                duration: 3.8,
+                repeat: Infinity,
+                ease: 'easeInOut'
+              }}
+            />
+
+            {/* 6. Top Origin Terminal Starship Crosshair */}
+            <div className="absolute top-0 -translate-y-1/2 flex items-center justify-center">
+              <div className="w-2.5 h-2.5 border border-teal-accent/70 bg-midnight-950 rotate-45 flex items-center justify-center shadow-[0_0_6px_rgba(20,184,166,0.6)]">
+                <div className="w-1 h-1 bg-teal-accent" />
+              </div>
+            </div>
+
+            {/* 7. Bottom Horizon Waypoint Terminal */}
+            <div className="absolute bottom-0 translate-y-1/2 flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-champagne-accent/50 shadow-[0_0_6px_rgba(245,208,169,0.7)]" />
+            </div>
+          </div>
 
           <div className="space-y-10">
             {currentItems.map((item, idx) => (
@@ -102,9 +140,14 @@ export const JourneySection: React.FC = () => {
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
                 className="relative pl-14 sm:pl-18 group"
               >
-                {/* Node Checkpoint */}
-                <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-2 w-5 h-5 rounded-full border border-teal-accent bg-midnight-950 flex items-center justify-center shadow-sm">
-                  <div className="w-1.5 h-1.5 rounded-full bg-teal-accent" />
+                {/* Node Checkpoint (Aligned directly on the spine) */}
+                <div className="absolute left-4 sm:left-6 -translate-x-1/2 top-2 z-10 flex items-center justify-center">
+                  <div className="relative w-6 h-6 rounded-full border border-teal-accent/70 bg-midnight-950 flex items-center justify-center shadow-[0_0_12px_rgba(20,184,166,0.4)]">
+                    {/* Subtle radar beacon pulse ring */}
+                    <div className="absolute inset-0 rounded-full border border-teal-accent/30 animate-ping opacity-25" />
+                    {/* Inner core beacon */}
+                    <div className="w-2 h-2 rounded-full bg-teal-accent shadow-[0_0_8px_rgba(20,184,166,0.9)]" />
+                  </div>
                 </div>
 
                 {/* Timeline Card */}

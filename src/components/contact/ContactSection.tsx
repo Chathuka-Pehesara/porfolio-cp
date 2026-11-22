@@ -12,13 +12,17 @@ import {
   Send,
   CheckCircle2,
   Copy,
+  Loader2,
+  AlertCircle,
+  ArrowUpRight,
 } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const { contact } = PORTFOLIO_DATA;
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [status, setStatus] = useState<'idle' | 'transmitting' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'transmitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
   const validate = () => {
@@ -26,7 +30,7 @@ export const ContactSection: React.FC = () => {
     if (!formData.name.trim()) errs.name = 'Please provide your name';
     if (!formData.email.trim()) {
       errs.email = 'Please provide your email';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       errs.email = 'Please enter a valid email address';
     }
     if (!formData.message.trim()) errs.message = 'Please provide your message';
@@ -34,8 +38,10 @@ export const ContactSection: React.FC = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'transmitting') return;
+
     if (!validate()) {
       soundFx.playClick();
       return;
@@ -43,18 +49,44 @@ export const ContactSection: React.FC = () => {
 
     soundFx.playWarp();
     setStatus('transmitting');
+    setErrorMessage('');
 
-    setTimeout(() => {
-      setStatus('success');
-      soundFx.playIntroChime();
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          _subject: `Portfolio Inquiry from ${formData.name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
 
-      const mailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${formData.name}`
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
-      window.location.href = mailtoUrl;
-    }, 1100);
+      const data = await response.json().catch(() => null);
+
+      if (
+        response.ok ||
+        (data && (data.success === 'true' || data.success === true || (data.message && data.message.includes('Activation'))))
+      ) {
+        setStatus('success');
+        soundFx.playIntroChime();
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        throw new Error(data?.message || 'Transmission failed');
+      }
+    } catch (err) {
+      console.error('Contact form submission error:', err);
+      setStatus('error');
+      setErrorMessage(
+        `Unable to dispatch message directly right now. You can email directly at ${contact.email} or try again.`
+      );
+    }
   };
 
   const copyEmail = () => {
@@ -67,10 +99,10 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative min-h-screen py-20 px-4 md:px-8 max-w-7xl mx-auto z-10"
+      className="relative min-h-screen scroll-mt-24 pt-24 sm:pt-28 pb-20 px-4 md:px-8 max-w-7xl mx-auto z-10"
     >
-      {/* Header */}
-      <div className="flex flex-col items-start mb-14">
+      {/* Header with Protected Top Spacing */}
+      <div className="flex flex-col items-start mb-12 sm:mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ivory-200/10 bg-midnight-800/80 text-teal-accent text-xs font-mono tracking-wider uppercase mb-3">
           <Mail className="w-3.5 h-3.5 text-teal-accent" />
           <span>06 / Connect</span>
@@ -86,18 +118,28 @@ export const ContactSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Direct Coordinates */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Email Quick-Copy Card */}
+          {/* Email Quick-Copy Card with Prominent Typography */}
           <div className="p-7 sm:p-8 rounded-3xl border border-ivory-200/10 bg-midnight-800/60 backdrop-blur-xl shadow-lg relative overflow-hidden group">
-            <div className="text-xs font-mono text-teal-accent uppercase tracking-wider mb-2">
+            <div className="text-xs font-mono text-teal-accent uppercase tracking-wider mb-2.5">
               Direct Contact
             </div>
-            <div className="text-base sm:text-lg font-mono font-medium text-ivory-200 mb-4 break-all">
+
+            {/* Email Address: Prominent with subtle copy feedback */}
+            <div
+              className={`text-lg sm:text-xl font-mono font-semibold transition-colors duration-200 mb-4 break-all select-all ${
+                copied ? 'text-teal-accent' : 'text-white'
+              }`}
+            >
               {contact.email}
             </div>
 
             <button
               onClick={copyEmail}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-midnight-700/60 hover:bg-midnight-700 border border-ivory-200/10 hover:border-teal-accent/40 text-xs font-mono text-ivory-200 hover:text-teal-accent transition-all"
+              className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-mono transition-all duration-200 ${
+                copied
+                  ? 'bg-teal-accent/15 border-teal-accent/40 text-teal-accent font-medium'
+                  : 'bg-midnight-700/60 hover:bg-midnight-700 border-ivory-200/10 hover:border-teal-accent/40 text-ivory-200 hover:text-teal-accent'
+              }`}
             >
               {copied ? (
                 <>
@@ -113,10 +155,10 @@ export const ContactSection: React.FC = () => {
             </button>
           </div>
 
-          {/* Social Channels */}
+          {/* Social Profiles Card */}
           <div className="p-7 sm:p-8 rounded-3xl border border-ivory-200/10 bg-midnight-800/60 backdrop-blur-xl shadow-lg">
             <div className="text-xs font-mono text-muted-subtle uppercase tracking-wider mb-5">
-              Profiles / Verified Coordinates
+              Social Profiles
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -172,7 +214,7 @@ export const ContactSection: React.FC = () => {
               <span className="text-xs font-mono text-teal-accent uppercase tracking-wider">
                 Transmission Form
               </span>
-              <span className="text-xs font-mono text-muted-subtle">Direct Dispatch</span>
+              <span className="text-xs font-mono text-muted-subtle">Let&apos;s Connect</span>
             </div>
 
             <AnimatePresence mode="wait">
@@ -180,23 +222,29 @@ export const ContactSection: React.FC = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="py-10 flex flex-col items-center text-center space-y-3.5"
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  className="py-12 flex flex-col items-center text-center space-y-4"
                 >
-                  <div className="w-14 h-14 rounded-full bg-teal-accent/15 border border-teal-accent text-teal-accent flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full bg-teal-accent/15 border border-teal-accent text-teal-accent flex items-center justify-center shadow-[0_0_15px_rgba(20,184,166,0.35)]">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h3 className="text-2xl font-display font-bold text-ivory-200">
-                    Message Prepared
-                  </h3>
-                  <p className="text-sm text-muted max-w-md font-sans leading-relaxed">
-                    Your message packet has been prepared and opened in your email client. Thank you for connecting with Chathuka Pehesara!
-                  </p>
+
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-white mb-2">
+                      Message Sent Successfully
+                    </h3>
+                    <p className="text-sm text-ivory-200/80 max-w-md font-sans leading-relaxed">
+                      Thank you for reaching out! Your message has been dispatched directly to Chathuka Pehesara. You will receive a response shortly.
+                    </p>
+                  </div>
+
                   <button
                     onClick={() => {
                       setStatus('idle');
                       setFormData({ name: '', email: '', message: '' });
+                      setErrorMessage('');
                     }}
-                    className="mt-5 px-6 py-2 rounded-full border border-ivory-200/15 text-xs font-mono text-ivory-200 hover:bg-midnight-700 transition-colors"
+                    className="mt-4 px-6 py-2.5 rounded-xl bg-midnight-900 hover:bg-midnight-800 border border-ivory-200/10 text-xs font-mono text-ivory-200 hover:text-white transition-colors"
                   >
                     Send Another Message
                   </button>
@@ -209,10 +257,11 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <input
                       type="text"
+                      disabled={status === 'transmitting'}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. John Doe / Studio Director"
-                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all ${
+                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                         errors.name
                           ? 'border-rose-400 focus:border-rose-400'
                           : 'border-ivory-200/10 focus:border-teal-accent'
@@ -229,10 +278,11 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <input
                       type="email"
+                      disabled={status === 'transmitting'}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. contact@domain.com"
-                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all ${
+                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                         errors.email
                           ? 'border-rose-400 focus:border-rose-400'
                           : 'border-ivory-200/10 focus:border-teal-accent'
@@ -249,10 +299,11 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <textarea
                       rows={4}
+                      disabled={status === 'transmitting'}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Describe your project, collaboration concept, or inquiry..."
-                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all resize-none ${
+                      className={`w-full px-4 py-3.5 rounded-xl border bg-midnight-900 text-ivory-200 placeholder-muted-subtle text-sm focus:outline-none transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed ${
                         errors.message
                           ? 'border-rose-400 focus:border-rose-400'
                           : 'border-ivory-200/10 focus:border-teal-accent'
@@ -263,13 +314,34 @@ export const ContactSection: React.FC = () => {
                     )}
                   </div>
 
+                  {/* Optional Error Alert with Mailto Fallback */}
+                  {status === 'error' && errorMessage && (
+                    <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-start gap-2.5 text-xs font-mono text-rose-300">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="flex-1 space-y-1">
+                        <p>{errorMessage}</p>
+                        <a
+                          href={`mailto:${contact.email}?subject=Portfolio Inquiry from ${encodeURIComponent(formData.name || 'Visitor')}&body=${encodeURIComponent(formData.message || '')}`}
+                          className="inline-flex items-center gap-1 text-teal-accent hover:underline font-medium"
+                        >
+                          <span>Send via your email client instead</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Primary Submit CTA with Loading State */}
                   <button
                     type="submit"
                     disabled={status === 'transmitting'}
-                    className="w-full relative px-7 py-3.5 rounded-xl bg-teal-accent text-midnight-950 font-display font-semibold tracking-wider text-xs uppercase shadow-[0_0_20px_rgba(102,183,176,0.25)] hover:shadow-[0_0_30px_rgba(102,183,176,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 disabled:opacity-50"
+                    className="w-full relative px-7 py-3.5 rounded-xl bg-teal-accent text-midnight-950 font-display font-semibold tracking-wider text-xs uppercase shadow-[0_0_20px_rgba(102,183,176,0.25)] hover:shadow-[0_0_30px_rgba(102,183,176,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
                     {status === 'transmitting' ? (
-                      <span>Transmitting...</span>
+                      <span className="flex items-center gap-2">
+                        <Loader2 className="w-4 h-4 animate-spin text-midnight-950" />
+                        <span>Sending Message...</span>
+                      </span>
                     ) : (
                       <>
                         <span>Send Message</span>
@@ -279,7 +351,7 @@ export const ContactSection: React.FC = () => {
                   </button>
 
                   <p className="text-[11px] font-mono text-muted-subtle text-center">
-                    Dispatches directly to ChathukaPehesara02@gmail.com with instant mailto fallback.
+                    Directly dispatches to {contact.email} with mailto fallback.
                   </p>
                 </form>
               )}
