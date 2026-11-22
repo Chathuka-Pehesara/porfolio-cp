@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA, Project } from '@/data/portfolioData';
@@ -12,6 +13,11 @@ export const ProjectsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState<boolean>(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Prevent background scroll when modal is open and handle Escape key
   useEffect(() => {
@@ -340,167 +346,170 @@ export const ProjectsSection: React.FC = () => {
       )}
 
       {/* Interactive Project Detail Modal (Reliable Smooth Scroll & Human UI Preview) */}
-      <AnimatePresence>
-        {activeModalProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => {
-              soundFx.playClick();
-              setActiveModalProject(null);
-            }}
-            data-lenis-prevent="true"
-            className="fixed inset-0 z-50 overflow-y-auto bg-midnight-950/80 backdrop-blur-xl p-3 sm:p-6 md:p-8 flex justify-center items-start sm:items-center overscroll-contain"
-          >
+      {mounted && typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {activeModalProject && (
             <motion.div
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                soundFx.playClick();
+                setActiveModalProject(null);
+              }}
               data-lenis-prevent="true"
-              initial={{ scale: 0.96, opacity: 0, y: 15 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0, y: 15 }}
-              transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-              className="relative w-full max-w-4xl max-h-[90vh] my-auto flex flex-col rounded-3xl border border-ivory-200/20 bg-gradient-to-b from-[#162130] via-[#121B27] to-[#0E1520] backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.7)] overflow-hidden"
+              className="fixed inset-0 z-[100] overflow-y-auto bg-midnight-950/85 backdrop-blur-xl p-3 sm:p-5 md:p-6 flex justify-center items-center overscroll-contain"
             >
-              {/* Top Modal Header Bar (Fixed at top of dialog) */}
-              <div className="flex items-center justify-between px-6 sm:px-8 py-4 sm:py-5 border-b border-ivory-200/12 bg-[#192536]/90 backdrop-blur-md shrink-0 z-20">
-                <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-1 rounded-md bg-teal-accent/15 border border-teal-accent/30 text-[11px] font-mono text-teal-accent uppercase tracking-wider font-semibold">
-                    #{activeModalProject.number}
-                  </span>
-                  <span className="text-xs font-mono text-muted tracking-wide">
-                    {activeModalProject.category}
-                  </span>
-                </div>
-
-                <button
-                  onClick={() => {
-                    soundFx.playClick();
-                    setActiveModalProject(null);
-                  }}
-                  className="w-8 h-8 rounded-full border border-ivory-200/15 bg-midnight-700/80 text-ivory-200 flex items-center justify-center hover:bg-midnight-600 hover:text-white transition-colors"
-                  aria-label="Close Modal"
-                  title="Close (Esc)"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Scrollable Modal Body Container - min-h-0 is essential for flexbox overflow scrolling */}
-              <div
+              <motion.div
+                onClick={(e) => e.stopPropagation()}
                 data-lenis-prevent="true"
-                onWheel={(e) => e.stopPropagation()}
-                className="overflow-y-auto overscroll-contain flex-1 min-h-0 p-6 sm:p-8 space-y-7 custom-scrollbar"
+                initial={{ scale: 0.96, opacity: 0, y: 15 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.96, opacity: 0, y: 15 }}
+                transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+                className="relative w-full max-w-3xl max-h-[82vh] my-auto flex flex-col rounded-2xl sm:rounded-3xl border border-ivory-200/20 bg-gradient-to-b from-[#162130] via-[#121B27] to-[#0E1520] backdrop-blur-2xl shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
               >
-                {/* Title & Subtitle */}
-                <div>
-                  <h2 className="text-2xl sm:text-4xl font-display font-bold text-white mb-2 tracking-tight">
-                    {activeModalProject.title}
-                  </h2>
-                  <div className="text-xs sm:text-sm font-mono text-champagne-accent tracking-wide">
-                    {activeModalProject.subtitle}
+                {/* Top Modal Header Bar (Fixed at top of dialog) */}
+                <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 sm:py-4 border-b border-ivory-200/12 bg-[#192536]/95 backdrop-blur-md shrink-0 z-20">
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-2.5 py-1 rounded-md bg-teal-accent/15 border border-teal-accent/30 text-[11px] font-mono text-teal-accent uppercase tracking-wider font-semibold">
+                      #{activeModalProject.number}
+                    </span>
+                    <span className="text-xs font-mono text-muted tracking-wide">
+                      {activeModalProject.category}
+                    </span>
                   </div>
+
+                  <button
+                    onClick={() => {
+                      soundFx.playClick();
+                      setActiveModalProject(null);
+                    }}
+                    className="w-8 h-8 rounded-full border border-ivory-200/15 bg-midnight-700/80 text-ivory-200 flex items-center justify-center hover:bg-midnight-600 hover:text-white transition-colors"
+                    aria-label="Close Modal"
+                    title="Close (Esc)"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
-                {/* Application UI Mockup Showcase (Clean, high-resolution human-designed UI) */}
-                <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-ivory-200/15 bg-midnight-900 shadow-xl group">
-                  <Image
-                    src={activeModalProject.detailImageUrl || activeModalProject.imageUrl}
-                    alt={activeModalProject.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 900px"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                  {/* Subtle inner reflection */}
-                  <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none" />
-                </div>
-
-                {/* Full System Overview */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-teal-accent mb-2.5 font-semibold">
-                    System Architecture &amp; Overview
-                  </h4>
-                  <p className="text-sm sm:text-base text-ivory-200/90 font-sans leading-relaxed">
-                    {activeModalProject.description}
-                  </p>
-                </div>
-
-                {/* Key Highlights & Technical Capabilities */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-champagne-accent mb-3.5 font-semibold">
-                    Key Technical Highlights &amp; Capabilities
-                  </h4>
-                  <ul className="space-y-3">
-                    {activeModalProject.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-ivory-200/90 font-sans">
-                        <CheckCircle2 className="w-4 h-4 text-teal-accent shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Full Technologies Stack */}
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-muted-subtle mb-3 font-semibold">
-                    Full Technology Stack
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {activeModalProject.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="px-3 py-1.5 rounded-lg bg-midnight-800/90 border border-teal-accent/30 text-xs font-mono text-teal-accent font-medium tracking-wide shadow-sm"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Modal Action Bar (Fixed at bottom of dialog) */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-ivory-200/12 bg-[#192536]/90 backdrop-blur-md shrink-0 z-20">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {activeModalProject.githubUrl && (
-                    <a
-                      href={activeModalProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => soundFx.playClick()}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>View Repository</span>
-                    </a>
-                  )}
-                  {activeModalProject.youtubeUrl && (
-                    <a
-                      href={activeModalProject.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => soundFx.playClick()}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-champagne-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all"
-                    >
-                      <Youtube className="w-4 h-4" />
-                      <span>Watch On YouTube</span>
-                    </a>
-                  )}
-                </div>
-
-                <button
-                  onClick={() => {
-                    soundFx.playClick();
-                    setActiveModalProject(null);
-                  }}
-                  className="px-4 py-2.5 rounded-xl border border-ivory-200/15 text-xs font-mono text-muted hover:text-white hover:bg-midnight-800 transition-colors"
+                {/* Scrollable Modal Body Container - min-h-0 is essential for flexbox overflow scrolling */}
+                <div
+                  data-lenis-prevent="true"
+                  onWheel={(e) => e.stopPropagation()}
+                  className="overflow-y-auto overscroll-contain flex-1 min-h-0 p-5 sm:p-7 space-y-6 custom-scrollbar"
                 >
-                  Close (Esc)
-                </button>
-              </div>
+                  {/* Title & Subtitle */}
+                  <div>
+                    <h2 className="text-xl sm:text-3xl font-display font-bold text-white mb-1.5 tracking-tight">
+                      {activeModalProject.title}
+                    </h2>
+                    <div className="text-xs sm:text-sm font-mono text-champagne-accent tracking-wide">
+                      {activeModalProject.subtitle}
+                    </div>
+                  </div>
+
+                  {/* Application UI Mockup Showcase (Clean, high-resolution human-designed UI) */}
+                  <div className="relative w-full aspect-[16/9] max-h-[340px] rounded-2xl overflow-hidden border border-ivory-200/15 bg-midnight-900 shadow-xl group">
+                    <Image
+                      src={activeModalProject.detailImageUrl || activeModalProject.imageUrl}
+                      alt={activeModalProject.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 768px"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                    />
+                    {/* Subtle inner reflection */}
+                    <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none" />
+                  </div>
+
+                  {/* Full System Overview */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-teal-accent mb-2.5 font-semibold">
+                      System Architecture &amp; Overview
+                    </h4>
+                    <p className="text-xs sm:text-sm md:text-base text-ivory-200/90 font-sans leading-relaxed">
+                      {activeModalProject.description}
+                    </p>
+                  </div>
+
+                  {/* Key Highlights & Technical Capabilities */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-champagne-accent mb-3 font-semibold">
+                      Key Technical Highlights &amp; Capabilities
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {activeModalProject.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-ivory-200/90 font-sans">
+                          <CheckCircle2 className="w-4 h-4 text-teal-accent shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Full Technologies Stack */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#1C283B]/70 border border-ivory-200/12 shadow-sm backdrop-blur-md">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-muted-subtle mb-3 font-semibold">
+                      Full Technology Stack
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {activeModalProject.technologies.map((t) => (
+                        <span
+                          key={t}
+                          className="px-3 py-1.5 rounded-lg bg-midnight-800/90 border border-teal-accent/30 text-xs font-mono text-teal-accent font-medium tracking-wide shadow-sm"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Modal Action Bar (Fixed at bottom of dialog) */}
+                <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-ivory-200/12 bg-[#192536]/95 backdrop-blur-md shrink-0 z-20">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {activeModalProject.githubUrl && (
+                      <a
+                        href={activeModalProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundFx.playClick()}
+                        className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-teal-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all"
+                      >
+                        <Github className="w-4 h-4" />
+                        <span>View Repository</span>
+                      </a>
+                    )}
+                    {activeModalProject.youtubeUrl && (
+                      <a
+                        href={activeModalProject.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundFx.playClick()}
+                        className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-champagne-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all"
+                      >
+                        <Youtube className="w-4 h-4" />
+                        <span>Watch On YouTube</span>
+                      </a>
+                    )}
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      soundFx.playClick();
+                      setActiveModalProject(null);
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-ivory-200/15 text-xs font-mono text-muted hover:text-white hover:bg-midnight-800 transition-colors"
+                  >
+                    Close (Esc)
+                  </button>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   );
 };
