@@ -1,3 +1,15 @@
+export type PersonalProjectCategory =
+  | 'AGENTIC AI'
+  | 'AI & ML'
+  | 'WEB APPLICATIONS'
+  | 'CREATIVE WORKS';
+
+export type OpenSourceCategory =
+  | 'WEB & UI'
+  | 'BACKEND & API'
+  | 'DEVTOOLS & CLI'
+  | 'DOCS & COMMUNITY';
+
 export interface Project {
   id: string;
   number: string;
@@ -5,15 +17,35 @@ export interface Project {
   subtitle: string;
   shortDesc?: string;
   description: string;
-  category: 'AI & MACHINE LEARNING' | 'WEB APPLICATIONS' | 'CREATIVE WORKS';
+  category: PersonalProjectCategory | OpenSourceCategory;
   technologies: string[];
   imageUrl: string;
   frontImageUrl?: string;
   detailImageUrl?: string;
   githubUrl?: string;
+  githubLabel?: string;
+  secondaryGithubUrl?: string;
+  secondaryGithubLabel?: string;
   liveUrl?: string;
   youtubeUrl?: string;
+  contributionRole?: string;
   highlights: string[];
+}
+
+export interface SkillItem {
+  name: string;
+  level: string;
+  icon: string;
+  description: string;
+}
+
+export interface SkillSubsection {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  accent: 'teal' | 'champagne';
+  skills: SkillItem[];
 }
 
 export interface SkillCategory {
@@ -21,12 +53,8 @@ export interface SkillCategory {
   name: string;
   badge: string;
   description: string;
-  skills: {
-    name: string;
-    level: string;
-    icon: string;
-    description: string;
-  }[];
+  skills: SkillItem[];
+  subsections?: SkillSubsection[];
 }
 
 export interface Certificate {
@@ -56,42 +84,33 @@ export const PORTFOLIO_DATA = {
     firstName: "CHATHUKA",
     lastName: "PEHESARA",
     titles: [
-      "AI DEVELOPER",
-      "FULL-STACK DEVELOPER",
-      "AI CINEMATIC VIDEO CREATOR"
+      "AGENTIC AI & AI/ML ENGINEER",
+      "FULL-STACK DEVELOPER"
     ],
-    tagline: "I build intelligent systems and craft cinematic worlds with AI.",
+    tagline: "I engineer autonomous Agentic AI & ML systems, backed by scalable full-stack architecture.",
     profileCutout: "/assets/profile_studio_portrait.png",
     profileStudio: "/assets/profile_studio_portrait.png",
     profileThumb: "/assets/profile_preview.jpg",
   },
   about: {
     headline: "BEYOND THE DIGITAL FRONTIER",
-    summary: "I'm pursuing a BSc (Hons) in Artificial Intelligence at SLIIT, with a passion for building intelligent systems and meaningful digital experiences. I enjoy exploring machine learning, developing full-stack applications, and bringing creative ideas to life through technology.",
+    summary: "I'm an Artificial Intelligence undergraduate at SLIIT pursuing a BSc (Hons), specializing in Agentic AI and AI/ML Engineering, with complementary expertise in full-stack development. I focus on engineering intelligent systems, developing autonomous workflows, and bringing AI-powered applications into production.",
     pillars: [
       {
-        title: "Web Development",
-        role: "Full-Stack Architect",
+        title: "Agentic AI & AI/ML Engineering",
+        role: "Primary Focus | Cognitive Systems",
+        description: "Architecting autonomous multi-agent workflows, deep learning models, LLM integrations, and production retrieval-augmented generation (RAG) pipelines.",
+        icon: "Cpu",
+        glow: "cyan",
+        tags: ["Agentic AI", "PyTorch", "TensorFlow", "LangChain", "Gemini AI", "RAG Pipelines"]
+      },
+      {
+        title: "Full-Stack Engineering",
+        role: "Secondary Focus | Web Systems",
         description: "Building scalable, responsive web applications using modern frontend and backend technologies, with a focus on usability, performance, and maintainability.",
         icon: "Globe",
-        glow: "cyan",
-        tags: ["React", "Next.js", "Node.js", "Express", "PostgreSQL", "MongoDB"]
-      },
-      {
-        title: "AI/ML Solutions",
-        role: "Cognitive Engineer",
-        description: "Developing intelligent solutions through machine learning, deep learning, LLM integrations, and retrieval-augmented generation.",
-        icon: "Cpu",
         glow: "violet",
-        tags: ["PyTorch", "TensorFlow", "LangChain", "Gemini AI", "RAG Pipelines"]
-      },
-      {
-        title: "Cinematic AI Videos",
-        role: "Visual Storyteller",
-        description: "Creating cinematic visual experiences through generative AI, visual effects, motion graphics, and AI-powered video production.",
-        icon: "Video",
-        glow: "amber",
-        tags: ["Google Flow", "Pippit AI", "Sora", "Capcut", "Canva"]
+        tags: ["React", "Next.js", "Node.js", "Express", "PostgreSQL", "MongoDB"]
       }
     ],
     statistics: [
@@ -103,34 +122,50 @@ export const PORTFOLIO_DATA = {
   },
   skills: [
     {
-      id: "development",
-      name: "DEVELOPMENT",
-      badge: "Core Engineering",
-      description: "Building scalable applications with modern frontend, backend, and database technologies.",
-      skills: [
-        { name: "React", level: "Production", icon: "Code2", description: "Modern hooks, reusable components, and state management." },
-        { name: "Next.js", level: "Production", icon: "Layers", description: "App Router, SSR, Server Actions, and optimization." },
-        { name: "Node.js", level: "Backend", icon: "Server", description: "Event-driven runtime, scalable asynchronous engines" },
-        { name: "Python", level: "Data / AI", icon: "Terminal", description: "Automation, data processing, and ML workflows." },
-        { name: "PostgreSQL", level: "Relational DB", icon: "Database", description: "Relational schemas, transactions, and query optimization." },
-        { name: "MongoDB", level: "Document DB", icon: "HardDrive", description: "Document databases, aggregation, and flexible schemas." },
-        { name: "Docker", level: "DevOps", icon: "Box", description: "Containerization and deployment environments." },
-        { name: "REST APIs", level: "Architecture", icon: "Network", description: "Stateless endpoints, authentication, and API documentation." },
+      id: "agentic-ai-ml",
+      name: "AGENTIC AI & AI/ML ENGINEERING",
+      badge: "Primary Focus | Neural & Agent Systems",
+      description: "Designing autonomous multi-agent workflows, RAG pipelines, deep learning architectures, and production ML systems.",
+      skills: [],
+      subsections: [
+        {
+          id: "agentic-ai",
+          code: "01 | AGENTIC AI & ORCHESTRATION",
+          title: "Agentic AI Systems & LLM Workflows",
+          description: "Building autonomous, tool-using AI agents with stateful orchestration, memory, and grounded knowledge retrieval.",
+          accent: "teal",
+          skills: [
+            { name: "LangGraph", level: "Multi-Agent Flows", icon: "Workflow", description: "Stateful multi-agent orchestration, cyclic graphs, and human-in-the-loop control." },
+            { name: "LangChain", level: "Agent Orchestration", icon: "GitFork", description: "LLM workflows, tool calling, memory, and autonomous agent chains." },
+            { name: "RAG & Vector DBs", level: "pgvector / Pinecone", icon: "Database", description: "Semantic search, embeddings, and grounded enterprise retrieval pipelines." },
+            { name: "MCP & Tool Calling", level: "Agent Protocols", icon: "Network", description: "Model Context Protocol, function calling, and structured JSON outputs." },
+          ]
+        },
+        {
+          id: "ml-dl-engineering",
+          code: "02 | AI & ML ENGINEERING",
+          title: "Deep Learning, Vision & Model Serving",
+          description: "Training, fine-tuning, and deploying neural networks and computer vision models for real-world inference.",
+          accent: "champagne",
+          skills: [
+            { name: "PyTorch", level: "Deep Learning", icon: "Cpu", description: "Custom neural architectures, computer vision, and model training." },
+            { name: "TensorFlow", level: "ML Pipelines", icon: "Activity", description: "Neural network training, quantization, and production deployment." },
+            { name: "Hugging Face", level: "Transformers & LoRA", icon: "Layers", description: "Pretrained LLMs, PEFT fine-tuning, and optimized model inference." },
+            { name: "Computer Vision", level: "YOLO & TensorRT", icon: "Eye", description: "Real-time object detection, tracking, and edge video analytics." },
+          ]
+        }
       ]
     },
     {
-      id: "ai-ml",
-      name: "AI & MACHINE LEARNING",
-      badge: "Neural Systems",
-      description: "Building intelligent solutions with machine learning, deep learning, generative AI, and language models.",
+      id: "development",
+      name: "FULL-STACK ENGINEERING",
+      badge: "Secondary Focus | Web Systems",
+      description: "Building scalable, production-ready web applications with modern frontend, backend, and database technologies.",
       skills: [
-        { name: "TensorFlow", level: "Deep Learning", icon: "Activity", description: "Neural network training, model optimization, and deployment" },
-        { name: "PyTorch", level: "Neural Networks", icon: "Cpu", description: "Deep learning, computer vision, and model development" },
-        { name: "LangChain", level: "Agent Orchestration", icon: "GitFork", description: "LLM workflows, tool calling, and AI agents" },
-        { name: "OpenAI API", level: "LLM Integration", icon: "Sparkles", description: "Model integration, structured outputs, and embeddings" },
-        { name: "Hugging Face", level: "Model Ecosystem", icon: "Share2", description: "Pretrained models, Transformers, and model inference" },
-        { name: "ComfyUI", level: "Node Diffusion", icon: "Workflow", description: "Node-based image generation and diffusion workflows" },
-        { name: "Stable Diffusion", level: "Image Synthesis", icon: "Eye", description: "AI image generation, prompt control, and image variation" },
+        { name: "React & Next.js", level: "Frontend & SSR", icon: "Code2", description: "App Router, SSR, reusable UI architecture, and state management." },
+        { name: "TypeScript", level: "Type Safety", icon: "Terminal", description: "Strict type systems, scalable architectures, and clean API contracts." },
+        { name: "Node.js & REST APIs", level: "Backend", icon: "Server", description: "Event-driven runtime, authentication, and scalable async services." },
+        { name: "PostgreSQL & Docker", level: "Data & DevOps", icon: "Database", description: "Relational schemas, pgvector, and containerized deployments." },
       ]
     },
     {
@@ -140,10 +175,8 @@ export const PORTFOLIO_DATA = {
       description: "Creating engaging visual stories through AI-generated media, video editing, and motion graphics.",
       skills: [
         { name: "Google Veo", level: "AI Video Generation", icon: "Film", description: "Cinematic AI video generation" },
-        { name: "Canva", level: "Visual Design", icon: "Video", description: "Visual design and creative content" },
         { name: "Sora", level: "Generative Cinema", icon: "Maximize2", description: "AI-generated videos and cinematic visual storytelling" },
         { name: "CapCut", level: "Video Editing", icon: "Sliders", description: "Video editing, effects, and captions" },
-        { name: "Pippit AI", level: "AI Content Creation", icon: "Wand2", description: "Story generation and visual storytelling" },
         { name: "ElevenLabs", level: "Voice Generation", icon: "Volume2", description: "AI voice generation, realistic speech, and voice design" },
       ]
     }
@@ -156,7 +189,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "GovTech Citizen AI Portal",
       shortDesc: "Automated public service discovery, eligibility assessment, and municipal document verification.",
       description: "A GovTech platform built to make government services easier for citizens to access and manage. It combines AI-assisted service discovery, eligibility assessment, document verification, and application processing with dedicated administrative dashboards, helping connect citizens and public officers through a more accessible and efficient digital experience.",
-      category: "AI & MACHINE LEARNING",
+      category: "AGENTIC AI",
       technologies: [
         "ASP.NET Core",
         "C#",
@@ -186,7 +219,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Student Team Matchmaking Platform",
       shortDesc: "AI-assisted student team matching, idea evaluation, and personalized mentor guidance.",
       description: "A collaborative platform designed to help students turn their ideas into meaningful projects by connecting them with teammates who share complementary skills and interests. It brings together AI-assisted team matching, idea evaluation, and personalized mentorship to support collaboration and encourage student-led innovation.",
-      category: "AI & MACHINE LEARNING",
+      category: "AI & ML",
       technologies: [
         "Next.js",
         "TypeScript",
@@ -219,7 +252,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Edge Video Analytics System",
       shortDesc: "High-throughput multi-stream camera tracking powered by YOLO and TensorRT hardware acceleration.",
       description: "An edge AI video analytics project designed to process multiple camera streams and track objects in real time. It combines YOLO-based object detection with TensorRT acceleration to explore efficient computer vision processing on embedded hardware.",
-      category: "AI & MACHINE LEARNING",
+      category: "AI & ML",
       technologies: ["Python", "TensorRT", "CUDA", "YOLOv8", "OpenCV"],
       imageUrl: "/assets/projects/vision_classification.jpg",
       frontImageUrl: "/assets/projects/vision_classification.jpg",
@@ -238,7 +271,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Cognitive Multi-Agent Simulator",
       shortDesc: "Simulates decision scenarios across diverse perspectives to analyze cognitive bias patterns.",
       description: "An AI-powered simulation platform that explores how different perspectives, cognitive biases, and reasoning patterns influence decision-making. It uses Gemini AI agents to analyze decision scenarios and presents their reasoning through an interactive interface, offering a practical way to explore human-like decision processes.",
-      category: "AI & MACHINE LEARNING",
+      category: "AGENTIC AI",
       technologies: ["React Native", "Expo", "Gemini AI", "Express", "Node.js"],
       imageUrl: "/assets/projects/decision_simulator.jpg",
       frontImageUrl: "/assets/projects/decision_simulator.jpg",
@@ -257,7 +290,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Medical Deep Learning Vision",
       shortDesc: "Computer vision classifier identifying venomous snake species from photos with confidence scores.",
       description: "A computer vision project that uses deep learning to identify snake species from images. Built with PyTorch and image-processing tools, the application analyzes uploaded images and presents classification results with confidence scores through an accessible web interface.",
-      category: "AI & MACHINE LEARNING",
+      category: "AI & ML",
       technologies: ["Python", "PyTorch", "ResNet-50", "OpenCV", "Flask"],
       imageUrl: "/assets/projects/snake_classifier.jpg",
       frontImageUrl: "/assets/projects/snake_classifier.jpg",
@@ -305,6 +338,75 @@ export const PORTFOLIO_DATA = {
         "Combined AI-generated video sequences with custom motion graphics",
         "Created cinematic visual effects, transitions, and sound design elements",
         "Developed a signature visual showcase for the EmberCrown Studios identity"
+      ]
+    }
+  ] as Project[],
+  openSourceProjects: [
+    {
+      id: "link-portal",
+      number: "01",
+      title: "Link Portal",
+      subtitle: "Mozilla Campus Club of SLIIT | Link Management",
+      shortDesc: "Centralized link management platform for the SLIIT Mozilla Community with status and expiration tracking.",
+      description: "A centralized link management platform developed for the SLIIT Mozilla Community. It provides a structured way to create, organize, manage, and access community links through a shared platform, reducing scattered resources and making important links easier to maintain and discover.",
+      category: "WEB & UI",
+      technologies: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
+      imageUrl: "/assets/projects/link_portal.png",
+      frontImageUrl: "/assets/projects/link_portal.png",
+      detailImageUrl: "/assets/projects/link_portal.png",
+      githubUrl: "https://github.com/Chathuka-Pehesara/links-portal",
+      contributionRole: "Open Source Contributor",
+      highlights: [
+        "Worked on link management workflows, including link creation, status handling, and expiration-related functionality",
+        "Improved the administrative interface to make link information and management actions clearer and more consistent",
+        "Addressed expiration-status inconsistencies, ensuring expired links are not misleadingly displayed as active",
+        "Worked on expiration date formatting and link-generation interface improvements"
+      ]
+    },
+    {
+      id: "certify-v2",
+      number: "02",
+      title: "Certify v2",
+      subtitle: "Mozilla Campus Club of SLIIT | Digital Certificate Platform",
+      shortDesc: "Modular frontend and Python backend platform for digital certificate workflows and role-based administration.",
+      description: "A digital certificate management platform designed to simplify certificate-related workflows through a dedicated frontend and backend architecture. The project separates its user-facing application from its backend services, providing a modular foundation for certificate operations, administrative functionality, and system integration.",
+      category: "BACKEND & API",
+      technologies: ["TypeScript", "Python", "REST APIs", "RBAC Auth"],
+      imageUrl: "/assets/projects/certify_v2.png",
+      frontImageUrl: "/assets/projects/certify_v2.png",
+      detailImageUrl: "/assets/projects/certify_v2.png",
+      githubUrl: "https://github.com/Chathuka-Pehesara/certify-v2-fe",
+      githubLabel: "Frontend Repo",
+      secondaryGithubUrl: "https://github.com/Chathuka-Pehesara/certify-v2-be",
+      secondaryGithubLabel: "Backend Repo",
+      contributionRole: "Open Source Contributor",
+      highlights: [
+        "Contributed across a frontend and backend codebase maintained in separate repositories",
+        "Worked with authentication integration and protected administrative workflows",
+        "Contributed to link and certificate-related management interfaces and application functionality",
+        "Worked with role-based access handling and session validation to support protected application areas",
+        "Participated in improving frontend-to-backend integration and application workflows"
+      ]
+    },
+    {
+      id: "mozkit",
+      number: "03",
+      title: "Mozkit",
+      subtitle: "Mozilla Campus Club of SLIIT | Developer Environment Toolkit",
+      shortDesc: "Lightweight Go & Bubble Tea CLI toolkit for keyboard-driven developer environment setup via TOML presets.",
+      description: "A lightweight command-line toolkit built to simplify developer environment setup and configuration. Mozkit brings commonly used development tools, packages, and setup presets into a single terminal-based experience, reducing the need to manage scattered shell scripts and repetitive installation commands.",
+      category: "DEVTOOLS & CLI",
+      technologies: ["Go", "Bubble Tea v2", "TOML", "CLI Development"],
+      imageUrl: "/assets/projects/mozkit.png",
+      frontImageUrl: "/assets/projects/mozkit.png",
+      detailImageUrl: "/assets/projects/mozkit.png",
+      githubUrl: "https://github.com/Mozilla-Campus-Club-of-SLIIT/mozkit",
+      contributionRole: "Open Source Contributor",
+      highlights: [
+        "Contributed to an open-source developer tooling project built around a self-contained command-line architecture",
+        "Worked within a Go-based codebase organized into internal modules and command-line entry points",
+        "Engaged with configurable setup workflows designed around reusable TOML configurations",
+        "Explored developer productivity improvements through keyboard-driven terminal interactions and automated environment setup"
       ]
     }
   ] as Project[],

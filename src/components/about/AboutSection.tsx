@@ -91,20 +91,20 @@ export const AboutSection: React.FC = () => {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
             <div className="text-xs font-mono text-teal-accent tracking-wider uppercase mb-4">
-              SLIIT Artificial Intelligence Researcher
+              AI Engineer | SLIIT Undergraduate
             </div>
             <p className="text-lg sm:text-2xl text-ivory-200 font-sans font-light leading-relaxed mb-6">
               &ldquo;{about.summary}&rdquo;
             </p>
             <div className="flex flex-wrap gap-2.5 text-xs font-mono text-muted">
               <span className="px-3 py-1 rounded-full bg-midnight-700/60 border border-ivory-200/10 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-accent" /> Cognitive Systems
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-accent" /> Agentic AI Systems
               </span>
               <span className="px-3 py-1 rounded-full bg-midnight-700/60 border border-ivory-200/10 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-champagne-accent" /> Multimodal AI Pipelines
+                <CheckCircle2 className="w-3.5 h-3.5 text-champagne-accent" /> AI/ML Engineering
               </span>
               <span className="px-3 py-1 rounded-full bg-midnight-700/60 border border-ivory-200/10 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-ice-accent" /> Cinematic Generative Media
+                <CheckCircle2 className="w-3.5 h-3.5 text-ice-accent" /> Full-Stack Development
               </span>
             </div>
           </div>
@@ -114,7 +114,7 @@ export const AboutSection: React.FC = () => {
               Current Focus
             </div>
             <div className="text-sm font-sans text-muted mb-4 leading-relaxed">
-              Autonomous Multi-Agent Systems, Computer Vision & Diagnostics, and Generative AI & Cinematic Storytelling.
+              Agentic AI Workflows, Machine Learning &amp; Deep Learning, and Scalable Full-Stack Engineering.
             </div>
             <div className="text-xs font-mono text-teal-accent">
               Location: Galle, Sri Lanka
@@ -123,8 +123,8 @@ export const AboutSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* 3 Core Capabilities Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-14">
+      {/* Core Capabilities Pillars */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-14">
         {about.pillars.map((pillar, idx) => (
           <motion.div
             key={pillar.title}

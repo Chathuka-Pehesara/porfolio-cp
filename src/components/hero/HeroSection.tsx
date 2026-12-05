@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA } from '@/data/portfolioData';
 import { soundFx } from '@/lib/soundFx';
-import { ArrowDown, ExternalLink, Code2, Bot, Film } from 'lucide-react';
+import { ArrowDown, ExternalLink, Code2, Bot } from 'lucide-react';
 
 interface HeroSectionProps {
   onNavigate: (sectionId: string) => void;
@@ -18,28 +18,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const firstWordLetters = "CHATHUKA".split("");
   const secondWordLetters = "PEHESARA".split("");
 
-  // Professional roles with AI Developer as the prominent main role
+  // Professional roles with Agentic AI & AI/ML Engineering as the primary focus
   const cleanTitles = [
     {
-      title: "AI Developer",
+      title: "Agentic AI & AI/ML Engineer",
       icon: Bot,
       accent: "text-teal-accent",
       cursorBg: "bg-teal-accent",
-      label: "Main Role"
+      label: "Primary Role"
     },
     {
       title: "Full-Stack Developer",
       icon: Code2,
       accent: "text-champagne-accent",
       cursorBg: "bg-champagne-accent",
-      label: "Engineering"
-    },
-    {
-      title: "AI Cinematic Video Creator",
-      icon: Film,
-      accent: "text-ice-accent",
-      cursorBg: "bg-ice-accent",
-      label: "Visual Media"
+      label: "Secondary Focus"
     }
   ];
 
@@ -91,7 +84,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-ivory-200/10 bg-midnight-800/85 backdrop-blur-md mb-8 sm:mb-10 shadow-sm"
       >
         <span className="text-xs font-mono text-muted tracking-wider">
-          AI Researcher / Full-Stack Developer
+          Agentic AI &amp; AI/ML Engineer / Full-Stack Developer
         </span>
       </motion.div>
 
@@ -170,8 +163,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                       transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
                       className={`inline-block w-[2px] sm:w-[2.5px] h-4 sm:h-5 rounded-full ${current.cursorBg} shrink-0`}
                     />
-                    {/* Primary Role Badge (shown when AI Developer is active) */}
-                    {current.title === "AI Developer" && (
+                    {/* Primary Role Badge (shown when Agentic AI & AI/ML Engineer is active) */}
+                    {current.title === "Agentic AI & AI/ML Engineer" && (
                       <span
                         className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-accent/10 border border-teal-accent/25 text-teal-accent transition-opacity duration-300 ${
                           displayText.length >= 2 ? 'opacity-100' : 'opacity-0'

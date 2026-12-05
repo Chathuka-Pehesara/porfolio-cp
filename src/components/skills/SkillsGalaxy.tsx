@@ -31,11 +31,20 @@ import {
 
 export const SkillsGalaxy: React.FC = () => {
   const { skills } = PORTFOLIO_DATA;
-  const [activeCategoryId, setActiveCategoryId] = useState('development');
+  const [activeCategoryId, setActiveCategoryId] = useState('agentic-ai-ml');
+  const [activeSubsectionId, setActiveSubsectionId] = useState('agentic-ai');
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   const activeCategory =
     skills.find((c) => c.id === activeCategoryId) || skills[0];
+
+  const activeSubsection = activeCategory.subsections?.find(
+    (s) => s.id === activeSubsectionId
+  ) || activeCategory.subsections?.[0];
+
+  const totalNodesCount = activeCategory.subsections
+    ? activeCategory.subsections.reduce((sum, sub) => sum + sub.skills.length, 0)
+    : activeCategory.skills.length;
 
   const getTechIcon = (iconName: string) => {
     switch (iconName) {
@@ -94,50 +103,63 @@ export const SkillsGalaxy: React.FC = () => {
           <span>02 / Technology Galaxy</span>
         </div>
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
-          Interconnected Tech Nodes
+          Technology Ecosystem
         </h2>
         <p className="text-sm sm:text-base text-muted mt-3 max-w-xl font-sans leading-relaxed">
-          Navigate through production engineering stacks, cognitive deep learning frameworks, and generative digital cinema systems.
+          Explore autonomous Agentic AI architectures, deep learning engineering stacks, and scalable full-stack systems.
         </p>
       </div>
 
-      {/* 3 Domain Selectors */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-        {skills.map((category) => {
-          const isSelected = activeCategoryId === category.id;
-          return (
-            <button
-              key={category.id}
-              onClick={() => {
-                soundFx.playClick();
-                setActiveCategoryId(category.id);
-              }}
-              onMouseEnter={() => soundFx.playHover()}
-              className={`relative text-left p-6 rounded-2xl border transition-all duration-400 overflow-hidden group ${isSelected
-                  ? 'border-teal-accent/60 bg-midnight-800/90 shadow-md scale-[1.01]'
-                  : 'border-ivory-200/8 bg-midnight-800/40 hover:border-ivory-200/20 hover:bg-midnight-800/60'
+      {/* 3 Domain Selectors — Centered Compact Segmented Tab Dock */}
+      <div className="flex justify-center mb-9">
+        <div
+          role="tablist"
+          aria-label="Technology Ecosystem Domains"
+          className="inline-flex flex-wrap items-center justify-center p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
+        >
+          {skills.map((category) => {
+            const isSelected = activeCategoryId === category.id;
+            const DomainIcon =
+              category.id === 'agentic-ai-ml'
+                ? Cpu
+                : category.id === 'development'
+                ? Code2
+                : Film;
+
+            return (
+              <button
+                key={category.id}
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => {
+                  soundFx.playClick();
+                  setActiveCategoryId(category.id);
+                }}
+                onMouseEnter={() => soundFx.playHover()}
+                className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+                  isSelected
+                    ? 'text-white'
+                    : 'text-muted hover:text-ivory-200'
                 }`}
-            >
-              {isSelected && (
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-accent to-champagne-accent" />
-              )}
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-muted-subtle">
-                  {category.badge}
-                </span>
-              </div>
-              <h3
-                className={`text-lg font-display font-bold tracking-normal transition-colors ${isSelected ? 'text-ivory-200' : 'text-muted group-hover:text-ivory-200'
-                  }`}
               >
-                {category.name}
-              </h3>
-              <p className="text-xs text-muted mt-2 line-clamp-2 font-sans leading-relaxed">
-                {category.description}
-              </p>
-            </button>
-          );
-        })}
+                {isSelected && (
+                  <motion.div
+                    layoutId="activeDomainTabPill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-[#162130] border border-ivory-200/12 shadow-sm"
+                  />
+                )}
+                <DomainIcon
+                  className={`relative z-10 w-4 h-4 shrink-0 transition-colors ${
+                    isSelected ? 'text-teal-accent' : 'text-muted'
+                  }`}
+                  strokeWidth={1.75}
+                />
+                <span className="relative z-10">{category.name}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Active Category Display */}
@@ -161,49 +183,151 @@ export const SkillsGalaxy: React.FC = () => {
               </div>
             </div>
             <div className="text-xs font-mono text-muted-subtle">
-              {activeCategory.skills.length} Technology Nodes
+              {totalNodesCount} Technology Nodes
             </div>
           </div>
 
-          {/* Staggered Skills Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {activeCategory.skills.map((skill, idx) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
-                onMouseEnter={() => {
-                  soundFx.playHover();
-                  setHoveredSkill(skill.name);
-                }}
-                onMouseLeave={() => setHoveredSkill(null)}
-                className="relative p-5 rounded-xl border border-ivory-200/8 bg-midnight-900/60 hover:border-teal-accent/50 hover:bg-midnight-800/80 transition-all duration-300 flex flex-col justify-between group cursor-default shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <div className="w-9 h-9 rounded-lg border border-ivory-200/10 bg-midnight-800 flex items-center justify-center group-hover:scale-105 transition-transform">
-                      {getTechIcon(skill.icon)}
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-ivory-200/5 border border-ivory-200/8 text-muted">
-                      {skill.level}
-                    </span>
-                  </div>
-                  <h4 className="text-sm font-display font-bold text-ivory-200 group-hover:text-teal-accent transition-colors mb-1">
-                    {skill.name}
-                  </h4>
-                  <p className="text-xs text-muted font-sans leading-relaxed">
-                    {skill.description}
-                  </p>
-                </div>
+          {/* Render Tabbed Subsections if defined (e.g. Agentic AI & AI/ML Engineering) */}
+          {activeCategory.subsections && activeCategory.subsections.length > 0 && activeSubsection ? (
+            <div>
+              {/* Subsection Tab Switcher */}
+              <div className="flex flex-wrap items-center gap-2.5 mb-6">
+                {activeCategory.subsections.map((sub) => {
+                  const isTabActive = activeSubsection.id === sub.id;
+                  const isTeal = sub.accent === 'teal';
+                  return (
+                    <button
+                      key={sub.id}
+                      onClick={() => {
+                        soundFx.playClick();
+                        setActiveSubsectionId(sub.id);
+                      }}
+                      onMouseEnter={() => soundFx.playHover()}
+                      className={`relative flex items-center px-4 py-2.5 rounded-xl border text-xs font-mono tracking-wider transition-all duration-300 ${
+                        isTabActive
+                          ? isTeal
+                            ? 'border-teal-accent/55 bg-[#151F2C] text-teal-accent shadow-sm'
+                            : 'border-champagne-accent/55 bg-[#1C1B1A] text-champagne-accent shadow-sm'
+                          : 'border-ivory-200/10 bg-[#0E1520]/80 text-muted hover:text-ivory-200 hover:bg-[#131C29] hover:border-ivory-200/20'
+                      }`}
+                    >
+                      <span className="uppercase font-semibold">{sub.code}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                <div className="mt-4 pt-3 border-t border-ivory-200/5 flex items-center justify-between text-[10px] font-mono text-muted-subtle">
-                  <span>Orbital Node</span>
-                  <span className="text-teal-accent/60 group-hover:text-teal-accent transition-colors font-mono">0{idx + 1}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              {/* Active Subsection Content */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSubsection.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {/* Subsection Skills Grid (4 columns, single clean row on desktop) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {activeSubsection.skills.map((skill, idx) => {
+                      const isTeal = activeSubsection.accent === 'teal';
+                      return (
+                        <motion.div
+                          key={skill.name}
+                          initial={{ opacity: 0, scale: 0.98 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.3, delay: idx * 0.04 }}
+                          onMouseEnter={() => {
+                            soundFx.playHover();
+                            setHoveredSkill(skill.name);
+                          }}
+                          onMouseLeave={() => setHoveredSkill(null)}
+                          className={`relative p-5 rounded-xl border border-ivory-200/8 bg-midnight-900/60 transition-all duration-300 flex flex-col justify-between group cursor-default shadow-sm ${
+                            isTeal
+                              ? 'hover:border-teal-accent/50 hover:bg-midnight-800/80'
+                              : 'hover:border-champagne-accent/50 hover:bg-midnight-800/80'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between mb-3.5">
+                              <div className="w-9 h-9 rounded-lg border border-ivory-200/10 bg-midnight-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                {getTechIcon(skill.icon)}
+                              </div>
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-ivory-200/5 border border-ivory-200/8 text-muted">
+                                {skill.level}
+                              </span>
+                            </div>
+                            <h5
+                              className={`text-sm font-display font-bold text-ivory-200 transition-colors mb-1 ${
+                                isTeal ? 'group-hover:text-teal-accent' : 'group-hover:text-champagne-accent'
+                              }`}
+                            >
+                              {skill.name}
+                            </h5>
+                            <p className="text-xs text-muted font-sans leading-relaxed">
+                              {skill.description}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 pt-3 border-t border-ivory-200/5 flex items-center justify-between text-[10px] font-mono text-muted-subtle">
+                            <span>{isTeal ? 'Agent Node' : 'Neural Node'}</span>
+                            <span
+                              className={`transition-colors font-mono ${
+                                isTeal
+                                  ? 'text-teal-accent/60 group-hover:text-teal-accent'
+                                  : 'text-champagne-accent/60 group-hover:text-champagne-accent'
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          ) : (
+            /* Standard Staggered Skills Grid */
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {activeCategory.skills.map((skill, idx) => (
+                <motion.div
+                  key={skill.name}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, delay: idx * 0.04 }}
+                  onMouseEnter={() => {
+                    soundFx.playHover();
+                    setHoveredSkill(skill.name);
+                  }}
+                  onMouseLeave={() => setHoveredSkill(null)}
+                  className="relative p-5 rounded-xl border border-ivory-200/8 bg-midnight-900/60 hover:border-teal-accent/50 hover:bg-midnight-800/80 transition-all duration-300 flex flex-col justify-between group cursor-default shadow-sm"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3.5">
+                      <div className="w-9 h-9 rounded-lg border border-ivory-200/10 bg-midnight-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        {getTechIcon(skill.icon)}
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-ivory-200/5 border border-ivory-200/8 text-muted">
+                        {skill.level}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-display font-bold text-ivory-200 group-hover:text-teal-accent transition-colors mb-1">
+                      {skill.name}
+                    </h4>
+                    <p className="text-xs text-muted font-sans leading-relaxed">
+                      {skill.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-ivory-200/5 flex items-center justify-between text-[10px] font-mono text-muted-subtle">
+                    <span>Orbital Node</span>
+                    <span className="text-teal-accent/60 group-hover:text-teal-accent transition-colors font-mono">0{idx + 1}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </section>

@@ -6,10 +6,11 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_DATA, Project } from '@/data/portfolioData';
 import { soundFx } from '@/lib/soundFx';
-import { Github, Youtube, ArrowUpRight, X, ChevronLeft, ChevronRight, Layers, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Github, Youtube, ArrowUpRight, X, ChevronLeft, ChevronRight, Layers, CheckCircle2, GitPullRequest, FolderGit2 } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
-  const { projects } = PORTFOLIO_DATA;
+  const { projects, openSourceProjects = [] } = PORTFOLIO_DATA;
+  const [activeTab, setActiveTab] = useState<'personal' | 'opensource'>('personal');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
@@ -48,20 +49,32 @@ export const ProjectsSection: React.FC = () => {
     }
   }, [activeModalProject]);
 
-  const categories = [
+  const personalCategories = [
     'ALL',
-    'AI & MACHINE LEARNING',
+    'AGENTIC AI',
+    'AI & ML',
     'WEB APPLICATIONS',
     'CREATIVE WORKS',
   ];
+
+  const openSourceCategories = [
+    'ALL',
+    'WEB & UI',
+    'BACKEND & API',
+    'DEVTOOLS & CLI',
+    'DOCS & COMMUNITY',
+  ];
+
+  const categories = activeTab === 'personal' ? personalCategories : openSourceCategories;
+  const activeSourceList = activeTab === 'personal' ? projects : openSourceProjects;
 
   // 3 columns x 2 rows = 6 vertical project cards per view
   const projectsPerPage = 6;
 
   const filteredProjects =
     selectedCategory === 'ALL'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      ? activeSourceList
+      : activeSourceList.filter((p) => p.category === selectedCategory);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / projectsPerPage));
   
@@ -71,10 +84,41 @@ export const ProjectsSection: React.FC = () => {
   const endIndex = Math.min(startIndex + projectsPerPage, filteredProjects.length);
   const displayedProjects = filteredProjects.slice(startIndex, endIndex);
 
+  const handleTabSelect = (tab: 'personal' | 'opensource') => {
+    if (tab === activeTab) return;
+    soundFx.playClick();
+    setActiveTab(tab);
+    setSelectedCategory('ALL');
+    setCurrentPage(1);
+  };
+
   const handleCategorySelect = (cat: string) => {
     soundFx.playClick();
     setSelectedCategory(cat);
     setCurrentPage(1);
+  };
+
+  const getCategoryLabel = (category: Project['category']) => {
+    switch (category) {
+      case 'AGENTIC AI':
+        return 'Agentic AI';
+      case 'AI & ML':
+        return 'AI / ML';
+      case 'WEB APPLICATIONS':
+        return 'Web App';
+      case 'CREATIVE WORKS':
+        return 'Cinema';
+      case 'WEB & UI':
+        return 'Web & UI';
+      case 'BACKEND & API':
+        return 'Backend & API';
+      case 'DEVTOOLS & CLI':
+        return 'DevTools';
+      case 'DOCS & COMMUNITY':
+        return 'Community';
+      default:
+        return category;
+    }
   };
 
   const handlePageChange = (newPage: number) => {
@@ -95,8 +139,91 @@ export const ProjectsSection: React.FC = () => {
           Featured Works
         </h2>
         <p className="text-sm sm:text-base text-muted mt-3 max-w-xl font-sans leading-relaxed">
-          Production full-stack platforms, deep learning neural vision systems, and generative cinema workflows.
+          Agentic AI architectures, machine learning systems, full-stack platforms, and open-source engineering contributions.
         </p>
+      </div>
+
+      {/* Primary View Switcher: Centered Segmented Tab Control */}
+      <div className="flex justify-center mb-9">
+        <div
+          role="tablist"
+          aria-label="Project Showcase Categories"
+          className="inline-flex flex-wrap items-center justify-center p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
+        >
+          <button
+            role="tab"
+            aria-selected={activeTab === 'personal'}
+            onClick={() => handleTabSelect('personal')}
+            onMouseEnter={() => soundFx.playHover()}
+            className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+              activeTab === 'personal'
+                ? 'text-white'
+                : 'text-muted hover:text-ivory-200'
+            }`}
+          >
+            {activeTab === 'personal' && (
+              <motion.div
+                layoutId="activeProjectTabPill"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-xl bg-[#162130] border border-ivory-200/12 shadow-sm"
+              />
+            )}
+            <FolderGit2
+              className={`relative z-10 w-4 h-4 transition-colors ${
+                activeTab === 'personal' ? 'text-teal-accent' : 'text-muted'
+              }`}
+              strokeWidth={1.75}
+            />
+            <span className="relative z-10">My Projects</span>
+            <span
+              className={`relative z-10 text-[11px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                activeTab === 'personal'
+                  ? 'bg-teal-accent/15 text-teal-accent'
+                  : 'bg-ivory-200/5 text-muted-subtle'
+              }`}
+            >
+              {projects.length}
+            </span>
+          </button>
+
+          <button
+            role="tab"
+            aria-selected={activeTab === 'opensource'}
+            onClick={() => handleTabSelect('opensource')}
+            onMouseEnter={() => soundFx.playHover()}
+            className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+              activeTab === 'opensource'
+                ? 'text-white'
+                : 'text-muted hover:text-ivory-200'
+            }`}
+          >
+            {activeTab === 'opensource' && (
+              <motion.div
+                layoutId="activeProjectTabPill"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-xl bg-[#1C1B1A] border border-ivory-200/12 shadow-sm"
+              />
+            )}
+            <GitPullRequest
+              className={`relative z-10 w-4 h-4 transition-colors ${
+                activeTab === 'opensource' ? 'text-champagne-accent' : 'text-muted'
+              }`}
+              strokeWidth={1.75}
+            />
+            <span className="relative z-10">Open Source Contributions</span>
+            {openSourceProjects.length > 0 && (
+              <span
+                className={`relative z-10 text-[11px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                  activeTab === 'opensource'
+                    ? 'bg-champagne-accent/15 text-champagne-accent'
+                    : 'bg-ivory-200/5 text-muted-subtle'
+                }`}
+              >
+                {openSourceProjects.length}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Category Filter Pills & Counter */}
@@ -111,7 +238,9 @@ export const ProjectsSection: React.FC = () => {
                 onMouseEnter={() => soundFx.playHover()}
                 className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all duration-300 border ${
                   isActive
-                    ? 'border-teal-accent bg-teal-accent/15 text-teal-accent shadow-sm'
+                    ? activeTab === 'personal'
+                      ? 'border-teal-accent/60 bg-[#151F2C] text-teal-accent shadow-sm'
+                      : 'border-champagne-accent/60 bg-[#1C1B1A] text-champagne-accent shadow-sm'
                     : 'border-ivory-200/8 bg-midnight-800/40 text-muted hover:text-ivory-200 hover:border-ivory-200/20'
                 }`}
               >
@@ -127,16 +256,17 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 3x2 Grid of Clean Vertical Project Cards */}
+      {/* 3x2 Grid of Clean Vertical Project Cards (or Open Source Empty Showcase) */}
       <AnimatePresence mode="wait">
-        <motion.div
-          key={`${selectedCategory}-page-${activePage}`}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -18 }}
-          transition={{ duration: 0.35, ease: 'easeInOut' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
-        >
+        {displayedProjects.length > 0 ? (
+          <motion.div
+            key={`${activeTab}-${selectedCategory}-page-${activePage}`}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.35, ease: 'easeInOut' }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+          >
           {displayedProjects.map((project, idx) => (
             <motion.div
               key={project.id}
@@ -171,11 +301,7 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Top Right: Category Tag */}
                 <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-midnight-900/85 backdrop-blur-md border border-ivory-200/10 text-[10px] font-mono text-ivory-200/90 uppercase tracking-wider">
-                  {project.category === 'AI & MACHINE LEARNING'
-                    ? 'AI / ML'
-                    : project.category === 'WEB APPLICATIONS'
-                    ? 'Web App'
-                    : 'Cinema'}
+                  {getCategoryLabel(project.category)}
                 </div>
 
                 {/* Hover Quick Preview Action */}
@@ -212,7 +338,7 @@ export const ProjectsSection: React.FC = () => {
 
                 {/* Key Technology Badges */}
                 <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
-                  {project.technologies.slice(0, 3).map((tech) => (
+                  {(project.technologies ?? []).slice(0, 3).map((tech) => (
                     <span
                       key={tech}
                       className="px-2.5 py-1 rounded-md bg-midnight-700/60 border border-ivory-200/8 text-[11px] font-mono text-ivory-200/90"
@@ -220,9 +346,9 @@ export const ProjectsSection: React.FC = () => {
                       {tech}
                     </span>
                   ))}
-                  {project.technologies.length > 3 && (
+                  {(project.technologies?.length ?? 0) > 3 && (
                     <span className="px-2 py-1 rounded-md bg-midnight-700/30 border border-ivory-200/5 text-[10px] font-mono text-muted-subtle">
-                      +{project.technologies.length - 3} more
+                      +{(project.technologies?.length ?? 0) - 3} more
                     </span>
                   )}
                 </div>
@@ -279,7 +405,50 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key={`${activeTab}-${selectedCategory}-empty`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.3 }}
+            className="rounded-3xl border border-ivory-200/10 bg-[#0E1520]/80 backdrop-blur-xl p-8 sm:p-12 text-center flex flex-col items-center justify-center shadow-xl"
+          >
+            <div className="w-12 h-12 rounded-2xl border border-champagne-accent/30 bg-champagne-accent/10 flex items-center justify-center mb-4 text-champagne-accent">
+              <GitPullRequest className="w-5 h-5" />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-2">
+              Open Source Contributions
+            </h3>
+            <p className="text-sm text-muted max-w-lg font-sans leading-relaxed mb-6">
+              {selectedCategory === 'ALL'
+                ? 'Pull requests, bug fixes, UI enhancements, and community repository contributions are being indexed here. Explore live contributions directly on GitHub.'
+                : `No repositories listed under ${selectedCategory} yet. Switch to ALL or browse live contributions on GitHub.`}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {selectedCategory !== 'ALL' && (
+                <button
+                  onClick={() => handleCategorySelect('ALL')}
+                  className="px-4 py-2.5 rounded-xl border border-ivory-200/15 bg-midnight-800/80 text-xs font-mono text-ivory-200 hover:border-champagne-accent/50 transition-colors"
+                >
+                  Show All Contributions
+                </button>
+              )}
+              <a
+                href="https://github.com/Chathuka-Pehesara"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => soundFx.playClick()}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-champagne-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 transition-all"
+              >
+                <Github className="w-4 h-4" />
+                <span>View GitHub Profile</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
 
       {/* Pagination Controls */}
@@ -453,7 +622,7 @@ export const ProjectsSection: React.FC = () => {
                       Full Technology Stack
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      {activeModalProject.technologies.map((t) => (
+                      {(activeModalProject.technologies ?? []).map((t) => (
                         <span
                           key={t}
                           className="px-3 py-1.5 rounded-lg bg-midnight-800/90 border border-teal-accent/30 text-xs font-mono text-teal-accent font-medium tracking-wide shadow-sm"
@@ -477,7 +646,19 @@ export const ProjectsSection: React.FC = () => {
                         className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-teal-accent text-midnight-950 font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all"
                       >
                         <Github className="w-4 h-4" />
-                        <span>View Repository</span>
+                        <span>{activeModalProject.githubLabel || 'View Repository'}</span>
+                      </a>
+                    )}
+                    {activeModalProject.secondaryGithubUrl && (
+                      <a
+                        href={activeModalProject.secondaryGithubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundFx.playClick()}
+                        className="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border border-teal-accent/40 bg-teal-accent/10 text-teal-accent font-display font-semibold text-xs uppercase tracking-wider shadow-md hover:bg-teal-accent/20 active:scale-95 transition-all"
+                      >
+                        <Github className="w-4 h-4" />
+                        <span>{activeModalProject.secondaryGithubLabel || 'Secondary Repository'}</span>
                       </a>
                     )}
                     {activeModalProject.youtubeUrl && (
