@@ -144,18 +144,18 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* Primary View Switcher: Centered Segmented Tab Control */}
-      <div className="flex justify-center mb-9">
+      <div className="flex justify-center mb-8 sm:mb-9">
         <div
           role="tablist"
           aria-label="Project Showcase Categories"
-          className="inline-flex flex-wrap items-center justify-center p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
+          className="flex flex-col sm:inline-flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center w-full sm:w-auto p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
         >
           <button
             role="tab"
             aria-selected={activeTab === 'personal'}
             onClick={() => handleTabSelect('personal')}
             onMouseEnter={() => soundFx.playHover()}
-            className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+            className={`relative flex items-center justify-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
               activeTab === 'personal'
                 ? 'text-white'
                 : 'text-muted hover:text-ivory-200'
@@ -191,7 +191,7 @@ export const ProjectsSection: React.FC = () => {
             aria-selected={activeTab === 'opensource'}
             onClick={() => handleTabSelect('opensource')}
             onMouseEnter={() => soundFx.playHover()}
-            className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+            className={`relative flex items-center justify-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
               activeTab === 'opensource'
                 ? 'text-white'
                 : 'text-muted hover:text-ivory-200'
@@ -236,7 +236,7 @@ export const ProjectsSection: React.FC = () => {
                 key={cat}
                 onClick={() => handleCategorySelect(cat)}
                 onMouseEnter={() => soundFx.playHover()}
-                className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all duration-300 border ${
+                className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono tracking-wider transition-all duration-300 border ${
                   isActive
                     ? activeTab === 'personal'
                       ? 'border-teal-accent/60 bg-[#151F2C] text-teal-accent shadow-sm'

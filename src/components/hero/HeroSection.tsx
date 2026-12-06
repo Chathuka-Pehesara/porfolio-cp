@@ -146,8 +146,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           </div>
 
           {/* Main Role Display with Realistic Typewriter Effect */}
-          <div className="h-10 sm:h-11 flex items-center mb-4">
-            <div className="flex items-center gap-2.5 text-base sm:text-xl font-display font-medium">
+          <div className="min-h-[2.75rem] flex items-center justify-center lg:justify-start mb-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 text-sm sm:text-xl font-display font-medium">
               {(() => {
                 const current = cleanTitles[activeTitleIdx];
                 const CurrentIcon = current.icon;
@@ -231,7 +231,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           <div className="absolute -inset-2 sm:-inset-3 rounded-3xl bg-teal-accent/12 blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none -z-10" />
 
           {/* Profile Card Container */}
-          <div className="group relative w-72 sm:w-80 md:w-88 rounded-2xl border border-ivory-200/12 bg-midnight-800/85 backdrop-blur-xl p-2.5 sm:p-3 shadow-2xl transition-all duration-500 hover:border-teal-accent/35">
+          <div className="group relative w-full max-w-[290px] sm:max-w-[320px] md:max-w-[350px] rounded-2xl border border-ivory-200/12 bg-midnight-800/85 backdrop-blur-xl p-2.5 sm:p-3 shadow-2xl transition-all duration-500 hover:border-teal-accent/35">
             {/* Header Status Bar (Clean Professional Identification) */}
             <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-ivory-200/8 px-2">
               <div className="flex items-center gap-1.5">

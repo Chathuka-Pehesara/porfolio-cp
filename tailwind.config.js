@@ -24,8 +24,8 @@ module.exports = {
           300: '#D5D1C6',
         },
         muted: {
-          DEFAULT: '#A5ABB3', // Secondary text
-          subtle: '#727D89',  // Subtle text
+          DEFAULT: '#BDC5CF', // Secondary text
+          subtle: '#8A96A3',  // Subtle text
         },
         teal: {
           accent: '#66B7B0', // Main accent: Muted teal

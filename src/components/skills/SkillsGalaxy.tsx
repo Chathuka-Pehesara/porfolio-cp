@@ -111,11 +111,11 @@ export const SkillsGalaxy: React.FC = () => {
       </div>
 
       {/* 3 Domain Selectors — Centered Compact Segmented Tab Dock */}
-      <div className="flex justify-center mb-9">
+      <div className="flex justify-center mb-8 sm:mb-9">
         <div
           role="tablist"
           aria-label="Technology Ecosystem Domains"
-          className="inline-flex flex-wrap items-center justify-center p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
+          className="flex flex-col sm:inline-flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center w-full sm:w-auto p-1.5 rounded-2xl border border-ivory-200/10 bg-[#0B111A]/90 backdrop-blur-md gap-1.5 shadow-sm"
         >
           {skills.map((category) => {
             const isSelected = activeCategoryId === category.id;
@@ -136,7 +136,7 @@ export const SkillsGalaxy: React.FC = () => {
                   setActiveCategoryId(category.id);
                 }}
                 onMouseEnter={() => soundFx.playHover()}
-                className={`relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
+                className={`relative flex items-center justify-center sm:justify-start gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-medium tracking-wide transition-colors duration-200 ${
                   isSelected
                     ? 'text-white'
                     : 'text-muted hover:text-ivory-200'
@@ -170,7 +170,7 @@ export const SkillsGalaxy: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -15 }}
           transition={{ duration: 0.4 }}
-          className="relative rounded-3xl border border-ivory-200/10 bg-midnight-800/60 backdrop-blur-xl p-6 sm:p-10 shadow-xl"
+          className="relative rounded-2xl sm:rounded-3xl border border-ivory-200/10 bg-midnight-800/60 backdrop-blur-xl p-4 sm:p-8 lg:p-10 shadow-xl"
         >
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-8 border-b border-ivory-200/8 gap-4">
@@ -191,7 +191,7 @@ export const SkillsGalaxy: React.FC = () => {
           {activeCategory.subsections && activeCategory.subsections.length > 0 && activeSubsection ? (
             <div>
               {/* Subsection Tab Switcher */}
-              <div className="flex flex-wrap items-center gap-2.5 mb-6">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 mb-6">
                 {activeCategory.subsections.map((sub) => {
                   const isTabActive = activeSubsection.id === sub.id;
                   const isTeal = sub.accent === 'teal';
@@ -203,7 +203,7 @@ export const SkillsGalaxy: React.FC = () => {
                         setActiveSubsectionId(sub.id);
                       }}
                       onMouseEnter={() => soundFx.playHover()}
-                      className={`relative flex items-center px-4 py-2.5 rounded-xl border text-xs font-mono tracking-wider transition-all duration-300 ${
+                      className={`relative flex items-center justify-center sm:justify-start px-3.5 sm:px-4 py-2.5 rounded-xl border text-[11px] sm:text-xs font-mono tracking-wider transition-all duration-300 ${
                         isTabActive
                           ? isTeal
                             ? 'border-teal-accent/55 bg-[#151F2C] text-teal-accent shadow-sm'

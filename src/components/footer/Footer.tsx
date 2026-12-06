@@ -79,9 +79,6 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToTop }) => {
         {/* Bottom Colophon Bar */}
         <div className="pt-6 border-t border-ivory-200/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-muted-subtle">
           <span>&copy; {currentYear} Chathuka Pehesara. All rights reserved.</span>
-          <span className="text-muted-subtle/80">
-            Engineered with Next.js &amp; TypeScript
-          </span>
         </div>
       </div>
     </footer>

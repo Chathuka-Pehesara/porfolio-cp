@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Brand Identity Label */}
         <div
           onClick={() => handleNavClick('hero')}
-          className="pointer-events-auto cursor-pointer flex items-center gap-2.5 px-4 py-2 rounded-full border border-ivory-200/12 bg-[#0B111A]/85 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-ivory-200/25 transition-all duration-300 group"
+          className="pointer-events-auto cursor-pointer flex items-center gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-ivory-200/12 bg-[#0B111A]/85 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-ivory-200/25 transition-all duration-300 group"
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
           aria-label="Navigate to Home"
         >
-          <span className="font-display font-semibold tracking-normal text-sm text-ivory-200 group-hover:text-white transition-colors">
+          <span className="font-display font-semibold tracking-normal text-xs sm:text-sm text-ivory-200 group-hover:text-white transition-colors">
             Chathuka Pehesara
           </span>
           <span className="hidden sm:inline-block text-[10px] font-mono text-muted border-l border-ivory-200/12 pl-2.5">
@@ -184,7 +184,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 lg:hidden bg-midnight-900/98 backdrop-blur-2xl flex flex-col justify-center px-8 py-16"
+            className="fixed inset-0 z-30 lg:hidden bg-midnight-900/98 backdrop-blur-2xl overflow-y-auto flex flex-col justify-between px-6 sm:px-8 pt-24 pb-10"
           >
             <div className="text-xs font-mono text-teal-accent tracking-wider uppercase mb-6">
               Navigation
@@ -214,9 +214,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
             </div>
 
-            <div className="mt-10 pt-6 border-t border-ivory-200/10 flex items-center justify-between text-xs font-mono text-muted-subtle">
+            <div className="mt-8 pt-6 border-t border-ivory-200/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-muted-subtle">
               <span>Chathuka Pehesara</span>
-              <span>SLIIT AI — Colombo</span>
+              {onReplayIntro && (
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onReplayIntro();
+                  }}
+                  className="inline-flex items-center gap-1.5 text-champagne-accent hover:text-white transition-colors"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Replay Intro</span>
+                </button>
+              )}
             </div>
           </motion.div>
         )}

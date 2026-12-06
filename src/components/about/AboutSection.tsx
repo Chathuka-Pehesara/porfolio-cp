@@ -115,7 +115,7 @@ export const AboutSection: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
-        className="relative rounded-3xl border border-ivory-200/10 bg-midnight-800/70 backdrop-blur-xl p-8 sm:p-12 mb-14 overflow-hidden shadow-xl"
+        className="relative rounded-3xl border border-ivory-200/10 bg-midnight-800/70 backdrop-blur-xl p-5 sm:p-8 lg:p-12 mb-14 overflow-hidden shadow-xl"
       >
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
