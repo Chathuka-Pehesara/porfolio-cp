@@ -53,7 +53,36 @@ const StatCounter: React.FC<{ target: number; display: string; label: string }> 
 };
 
 export const AboutSection: React.FC = () => {
-  const { about } = PORTFOLIO_DATA;
+  const { about, projects, openSourceProjects = [], certificates } = PORTFOLIO_DATA;
+
+  const dynamicStatistics = [
+    {
+      label: 'Projects Completed',
+      value: projects.length,
+      display: String(projects.length).padStart(2, '0'),
+    },
+    {
+      label: 'Agentic & AI/ML Builds',
+      value: projects.filter(
+        (p) => p.category === 'AGENTIC AI' || p.category === 'AI & ML'
+      ).length,
+      display: String(
+        projects.filter(
+          (p) => p.category === 'AGENTIC AI' || p.category === 'AI & ML'
+        ).length
+      ).padStart(2, '0'),
+    },
+    {
+      label: 'Open Source Repos',
+      value: openSourceProjects.length,
+      display: String(openSourceProjects.length).padStart(2, '0'),
+    },
+    {
+      label: 'Certifications & Honors',
+      value: certificates.length,
+      display: String(certificates.length).padStart(2, '0'),
+    },
+  ];
 
   const getPillarIcon = (name: string) => {
     switch (name) {
@@ -164,9 +193,9 @@ export const AboutSection: React.FC = () => {
         ))}
       </div>
 
-      {/* Numerical Statistics */}
+      {/* Dynamic Numerical Statistics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {about.statistics.map((stat) => (
+        {dynamicStatistics.map((stat) => (
           <StatCounter
             key={stat.label}
             target={stat.value}

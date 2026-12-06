@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Refined Thin Scroll Progress Bar */}
       <div className="fixed top-0 left-0 right-0 h-[2px] z-[90] bg-transparent pointer-events-none">
         <motion.div
-          className="h-full bg-gradient-to-r from-teal-accent via-champagne-accent to-ice-accent opacity-85"
+          className="h-full bg-teal-accent/80"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Brand Identity Label */}
         <div
           onClick={() => handleNavClick('hero')}
-          className="pointer-events-auto cursor-pointer flex items-center gap-2.5 px-4 py-2 rounded-full border border-ivory-200/10 bg-midnight-900/80 backdrop-blur-xl shadow-lg hover:border-teal-accent/40 transition-all duration-300 group"
+          className="pointer-events-auto cursor-pointer flex items-center gap-2.5 px-4 py-2 rounded-full border border-ivory-200/12 bg-[#0B111A]/85 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:border-ivory-200/25 transition-all duration-300 group"
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
@@ -83,19 +83,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="font-display font-semibold tracking-normal text-sm text-ivory-200 group-hover:text-white transition-colors">
             Chathuka Pehesara
           </span>
-          <span className="hidden sm:inline-block text-[10px] font-mono text-muted border-l border-ivory-200/10 pl-2.5">
-            AI / Full-Stack
+          <span className="hidden sm:inline-block text-[10px] font-mono text-muted border-l border-ivory-200/12 pl-2.5">
+            Agentic AI | Full-Stack
           </span>
         </div>
 
-        {/* Center Desktop Navigation Pill */}
+        {/* Center Desktop Navigation Dock */}
         <nav
           role="navigation"
           aria-label="Main Navigation"
-          className={`pointer-events-auto hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full border transition-all duration-500 shadow-xl ${
+          className={`pointer-events-auto hidden lg:flex items-center gap-0.5 p-1.5 rounded-full border transition-all duration-500 ${
             scrolled
-              ? 'border-ivory-200/15 bg-midnight-800/90 backdrop-blur-xl'
-              : 'border-ivory-200/10 bg-midnight-900/70 backdrop-blur-lg'
+              ? 'border-ivory-200/15 bg-[#0B111A]/95 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_14px_38px_rgba(0,0,0,0.5)]'
+              : 'border-ivory-200/12 bg-[#0B111A]/80 backdrop-blur-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_10px_28px_rgba(0,0,0,0.35)]'
           }`}
         >
           {navItems.map((item) => {
@@ -106,25 +106,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleNavClick(item.id)}
                 onMouseEnter={() => soundFx.playHover()}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-sans tracking-normal transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-accent/60 ${
+                className={`relative px-4 py-1.5 rounded-full text-xs font-sans tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-accent/60 ${
                   isActive
-                    ? 'text-teal-accent font-semibold'
-                    : 'text-muted hover:text-ivory-200 hover:bg-white/[0.04]'
+                    ? 'text-white font-medium'
+                    : 'text-muted hover:text-ivory-200 hover:bg-white/[0.03]'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeNavPill"
-                    className="absolute inset-0 rounded-full bg-teal-accent/15 border border-teal-accent/40 shadow-[0_0_12px_-2px_rgba(102,183,176,0.35)]"
-                    transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-                  />
+                    className="absolute inset-0 rounded-full bg-[#182332] border border-ivory-200/15 shadow-sm flex items-end justify-center"
+                    transition={{ type: 'spring', damping: 28, stiffness: 340 }}
+                  >
+                    <span className="w-4 h-[2px] rounded-full bg-teal-accent mb-[1px]" />
+                  </motion.div>
                 )}
-                <span className="relative z-10 flex items-center gap-1.5">
-                  {item.label}
-                  {isActive && (
-                    <span className="w-1 h-1 rounded-full bg-teal-accent shadow-[0_0_6px_rgba(102,183,176,0.9)]" />
-                  )}
-                </span>
+                <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}
@@ -137,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={toggleSound}
               aria-label={isMuted ? 'Enable Sound FX' : 'Mute Sound FX'}
-              className="flex items-center justify-center w-10 h-10 rounded-full border border-ivory-200/10 bg-midnight-900/80 backdrop-blur-md hover:border-teal-accent/40 text-muted hover:text-teal-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent/50"
+              className="flex items-center justify-center w-10 h-10 rounded-full border border-ivory-200/12 bg-[#0B111A]/85 backdrop-blur-md hover:border-ivory-200/25 text-muted hover:text-ivory-200 transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent/50"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-teal-accent" />}
             </button>
@@ -155,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={onReplayIntro}
                 aria-label="Replay Cinematic Intro Experience"
-                className="flex items-center justify-center w-10 h-10 rounded-full border border-ivory-200/10 bg-midnight-900/80 backdrop-blur-md hover:border-champagne-accent/40 text-muted hover:text-champagne-accent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-accent/50"
+                className="flex items-center justify-center w-10 h-10 rounded-full border border-ivory-200/12 bg-[#0B111A]/85 backdrop-blur-md hover:border-ivory-200/25 text-muted hover:text-champagne-accent transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-accent/50"
               >
                 <Compass className="w-4 h-4" />
               </button>
